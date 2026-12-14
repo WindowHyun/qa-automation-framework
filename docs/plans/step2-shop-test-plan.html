@@ -38,7 +38,11 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </thead>
 <tbody><tr>
 <td>버전 / 상태</td>
-<td>v0.1 / <strong>완료</strong> (승인 D1=B, D2=A, D3=A. 실행 결과는 12절)</td>
+<td>v0.2 / <strong>완료</strong> (승인 D1=B, D2=A, D3=A. 실행 결과는 12절)</td>
+</tr>
+<tr>
+<td>개정</td>
+<td>v0.2 (2026-12-14): 13절 다른 사이트 적용 범위 추가</td>
 </tr>
 <tr>
 <td>작성일</td>
@@ -677,6 +681,79 @@ playwright.config.ts            ui-setup, ui-firefox, ui-webkit, ui-mobile 추�
 <li>결함 주입으로 확인한 것은 10건과, 주입 점검 때 실패를 확인한 LOGIN-09뿐이다. 나머지 케이스가 결함을 잡는지는 확인하지 않았다.</li>
 <li>10회 연속 실행(문서 목표)은 하지 않았다.</li>
 <li>CI(Linux)에서는 아직 실행하지 않았다.</li>
+</ul>
+<h2>13. 다른 사이트 적용 범위 (3단계 전 점검, 2026-12-14)</h2>
+<p><strong>결론:</strong> 작업 방식과 뼈대는 재사용할 수 있고, 테스트는 새로 써야 한다. 주소만 바꿔 끼우는 구조는 아니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>적용 대상</th>
+<th>가능 여부</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>같은 앱을 다른 주소에 띄운 경우 (스테이징 복제본)</td>
+<td><code>BASE_URL</code>만 바꾼다</td>
+</tr>
+<tr>
+<td>다른 쇼핑몰, 다른 서비스</td>
+<td>설정과 도구는 재사용, 화면 코드와 테스트는 새로 작성</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>거의 그대로</td>
+<td>작업 절차와 스킬 3개, 타입·린트·리포트 설정, 결함 확인 실행기, 문서 변환 (코드 약 300줄)</td>
+</tr>
+<tr>
+<td>값만 바꿈</td>
+<td>기본 주소(<code>ui/target.json</code>), <code>data-test</code> 속성 이름, 브라우저 구성, 로그인 준비, 환경 점검</td>
+</tr>
+<tr>
+<td>새로 작성</td>
+<td>Page Object, 테스트, 데이터, 탐색 시나리오, 결함 주입 패턴, 명세, 그림 (코드 약 1,100줄)</td>
+</tr>
+</tbody></table></div>
+<p>줄 수는 파일별로 분류해 어림한 값이다.</p>
+<p><strong>확인한 것</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>실험</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>내 PC의 모형 페이지로 <code>BASE_URL</code>을 바꿔 환경 점검</td>
+<td>주소는 바뀜. 버튼 이름이 <code>Login</code>이면 통과, <code>Sign in</code>이면 실패</td>
+</tr>
+<tr>
+<td>모형 페이지로 <code>BASE_URL</code>을 바꿔 탐색 (<code>explore:public</code>)</td>
+<td>수정 후 모형 주소를 사용</td>
+</tr>
+</tbody></table></div>
+<p>다른 실제 사이트에는 적용해 보지 않았다.</p>
+<p><strong>점검에서 고친 것</strong></p>
+<ul>
+<li>탐색 스크립트 3개에 주소가 박혀 있어 <code>BASE_URL</code>을 무시했다. 실행기가 여는 주소를 기준으로 바꿨다.</li>
+<li>README의 &quot;대상 주소를 바꿀 수 있다&quot;는 설명을 같은 앱의 다른 주소로 한정했다.</li>
+</ul>
+<p><strong>다른 사이트에 적용할 때 조건</strong></p>
+<ul>
+<li>테스트를 허락받은 사이트여야 한다.</li>
+<li>직접 개발하는 앱의 localhost나 테스트 환경이면, 테스트 계정 로그인까지 AI가 실행할 수 있어 수동 단계가 줄어든다.</li>
+<li><code>data-test</code> 같은 속성이 없으면 role이나 label 선택자를 쓴다.</li>
+</ul>
+<p><strong>미결 (제안)</strong></p>
+<ul>
+<li>공통 부분 분리는 3단계 뒤에 한다. API가 두 번째 대상이라 실제로 공통인 것을 보고 나눌 수 있다.</li>
+<li>기준 문서의 &quot;임의 URL 공통 점검&quot;은 지금 범위에 없어 만들지 않았다.</li>
 </ul>
 </article>
 <footer>이 페이지는 <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/plans/step2-shop-test-plan.md">docs/plans/step2-shop-test-plan.md</a>에서 생성했습니다.</footer>

@@ -1,8 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
+import target from './ui/target.json';
 
-// 대상 URL은 환경 변수로 교체한다 (기준 문서 2절 "재사용")
+// 같은 앱의 다른 주소는 환경 변수로 교체한다 (기준 문서 2절 "재사용")
 const shared = {
-  baseURL: process.env.BASE_URL ?? 'https://www.saucedemo.com',
+  baseURL: process.env.BASE_URL ?? target.baseURL,
   testIdAttribute: 'data-test',
   // 결함 주입 때는 서비스 워커가 스크립트를 대신 내주지 못하게 막는다
   serviceWorkers: process.env.DEFECT ? ('block' as const) : ('allow' as const),

@@ -1,7 +1,7 @@
 // playwright-cli로 탐색 시나리오를 실행하고 결과를 reports/에 남긴다.
 // 사용: npm run explore:public | explore:login | explore:shop
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const name = process.argv[2];
 if (!['public', 'login', 'shop'].includes(name)) {
@@ -13,7 +13,11 @@ const cli = 'node_modules/@playwright/cli/playwright-cli.js';
 const run = (...args) =>
   execFileSync(process.execPath, [cli, `-s=${name}`, ...args], { encoding: 'utf8' });
 
-run('open', '--headed');
+// 테스트와 같은 주소를 쓴다. 시나리오는 처음 연 주소를 기준으로 움직인다
+const target = JSON.parse(readFileSync('ui/target.json', 'utf8'));
+const baseURL = (process.env.BASE_URL ?? target.baseURL).replace(/\/?$/, '/');
+
+run('open', '--headed', baseURL);
 try {
   let output;
   try {

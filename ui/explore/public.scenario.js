@@ -1,6 +1,6 @@
 // 비밀번호를 쓰지 않는 탐색: LOGIN-03, 04, 09
 async (page) => {
-  const base = 'https://www.saucedemo.com/';
+  const base = page.url(); // run.mjs가 대상 주소를 연 상태로 넘긴다
   const results = [];
 
   const record = async (id) => {

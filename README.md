@@ -74,7 +74,9 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 | `npm run check` | 타입 검사와 린트 |
 | `npm run docs:build` | 기획서·명세서의 HTML과 그림 생성 ([`docs/index.html`](docs/index.html), 원본은 `.md`) |
 
-대상 주소는 `BASE_URL` 환경 변수로 바꿀 수 있습니다. 공개 사이트이므로 반복 실행은 자제해 주세요.
+`BASE_URL` 환경 변수로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있습니다. 기본 주소는 `ui/target.json`에 있고, 테스트와 탐색이 함께 씁니다.
+다른 사이트에는 주소만 바꿔서 적용할 수 없습니다. 작업 절차와 도구는 재사용하고 화면 코드와 테스트는 새로 써야 합니다 ([적용 범위, 2단계 기획서 13절](https://windowhyun.github.io/qa-automation-framework/plans/step2-shop-test-plan.html)).
+공개 사이트이므로 반복 실행은 자제해 주세요.
 코드의 계정과 비밀번호는 SauceDemo 로그인 화면에 게시된 공개 데모 값입니다.
 
 ## 구조
@@ -90,6 +92,7 @@ ui/
   env/        환경 점검
   explore/    playwright-cli 탐색 시나리오
   mutation/   결함 주입
+  target.json 대상 주소
 docs/         기획서, 결함 기록, AI 검토 기록
 ```
 

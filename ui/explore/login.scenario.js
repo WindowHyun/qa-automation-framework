@@ -1,7 +1,7 @@
 // 비밀번호를 제출하는 탐색. 사람이 실행한다: npm run explore:login
 // 공개 데모 계정(로그인 화면에 게시된 값)으로 케이스마다 한 번씩만 시도한다.
 async (page) => {
-  const base = 'https://www.saucedemo.com/';
+  const base = page.url(); // run.mjs가 대상 주소를 연 상태로 넘긴다
   const password = 'secret_sauce';
   const results = [];
 
