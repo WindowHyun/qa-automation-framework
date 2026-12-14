@@ -1,0 +1,14 @@
+node_modules/
+
+# 실행 결과
+playwright-report/
+test-results/
+reports/
+blob-report/
+
+# 탐색 산출물과 로그인 상태
+.playwright-cli/
+playwright/.auth/
+
+.env
+.claude/settings.local.json

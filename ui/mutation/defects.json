@@ -1,0 +1,28 @@
+{
+  "username-message": {
+    "description": "아이디 필수 오류 문구 변경",
+    "targets": ["LOGIN-02", "LOGIN-04"],
+    "replacements": [{ "pattern": "`Username is required`", "replacement": "`Username is needed`" }]
+  },
+  "missing-item": {
+    "description": "상품 1개 누락",
+    "targets": ["LOGIN-01"],
+    "replacements": [
+      {
+        "pattern": "\\.map\\(\\((\\w+),(\\w+)\\)=>\\(0,(\\w+)\\.jsx\\)\\((\\w+),\\{id:\\1\\.id,image_url:",
+        "replacement": ".slice(1).map(($1,$2)=>(0,$3.jsx)($4,{id:$1.id,image_url:"
+      }
+    ]
+  },
+  "unlock-user": {
+    "description": "잠긴 계정 차단 해제",
+    "targets": ["LOGIN-08"],
+    "replacements": [
+      {
+        "pattern": "return (\\w+)\\.get\\((\\w+)\\)===`locked_out_user`",
+        "replacement": "return false"
+      },
+      { "pattern": "&&(\\w+)!==`locked_out_user`", "replacement": "" }
+    ]
+  }
+}
