@@ -33,8 +33,8 @@ for (const [name, defect] of Object.entries(defects)) {
     [
       cli,
       'test',
+      // 선행 프로젝트(환경 점검, 로그인 상태)도 함께 실행된다
       '--project=ui-chromium',
-      '--no-deps',
       '--reporter=json',
       `--output=reports/mutation/${name}`,
       '--grep',

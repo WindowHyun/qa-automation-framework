@@ -24,5 +24,37 @@
       },
       { "pattern": "&&(\\w+)!==`locked_out_user`", "replacement": "" }
     ]
+  },
+  "tax-rate": {
+    "description": "세율 8%를 10%로 변경",
+    "targets": ["CHK-07"],
+    "replacements": [{ "pattern": "\\((\\w+)\\*\\.08\\)", "replacement": "($1*.1)" }]
+  },
+  "price-sort": {
+    "description": "가격 정렬 방향 반대",
+    "targets": ["SORT-03", "SORT-04"],
+    "replacements": [
+      {
+        "pattern": "case`hilo`:(\\w+)\\((\\w+)\\((\\w+),`price`\\)\\);break;case`lohi`:\\1\\((\\w+)\\(\\3,`price`\\)\\)",
+        "replacement": "case`hilo`:$1($4($3,`price`));break;case`lohi`:$1($2($3,`price`))"
+      }
+    ]
+  },
+  "cart-remove": {
+    "description": "장바구니 삭제 무시",
+    "targets": ["CART-03", "CART-04"],
+    "replacements": [
+      { "pattern": "\\w+\\.splice\\(\\w+,1\\),(?=\\w+\\.setCartContents)", "replacement": "" }
+    ]
+  },
+  "route-guard": {
+    "description": "로그아웃 후에도 보호 화면 허용",
+    "targets": ["LOGIN-10"],
+    "replacements": [
+      {
+        "pattern": "return \\w+\\(\\)\\?(?=\\(0,\\w+\\.jsx\\)\\(\\w+,\\{\\}\\):\\(0,\\w+\\.jsx\\)\\(\\w+,\\{to:\\w+\\.LOGIN)",
+        "replacement": "return true?"
+      }
+    ]
   }
 }

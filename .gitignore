@@ -1,8 +1,8 @@
 node_modules/
 
 # 실행 결과
-playwright-report/
-test-results/
+playwright-report*/
+test-results*/
 reports/
 blob-report/
 

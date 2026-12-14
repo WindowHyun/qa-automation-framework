@@ -1,11 +1,11 @@
 // playwright-cli로 탐색 시나리오를 실행하고 결과를 reports/에 남긴다.
-// 사용: npm run explore:public | npm run explore:login
+// 사용: npm run explore:public | explore:login | explore:shop
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const name = process.argv[2];
-if (!['public', 'login'].includes(name)) {
-  console.error('usage: node ui/explore/run.mjs <public|login>');
+if (!['public', 'login', 'shop'].includes(name)) {
+  console.error('usage: node ui/explore/run.mjs <public|login|shop>');
   process.exit(1);
 }
 

@@ -11,6 +11,8 @@ description: 테스트가 실패했을 때 리포트, trace, 스크린샷을 읽
 2. `test-results/<테스트>/`: 스크린샷, `trace.zip`, `error-context.md`
 3. 명세와 기준 문서: 원래 기대 결과
 
+알려진 결함(`@known-defect`) 실행 결과는 `reports/results-known-defects.json`과 `test-results-known-defects/`에 따로 남는다. 여기의 실패는 예상된 것이지만, **실패 이유가 결함 기록과 같은지**는 확인한다. 통과했다면 결함이 고쳐졌을 수 있으니 보고한다.
+
 증거 없이 원인을 단정하지 않는다. 확인이 안 되면 "미확인"이라고 적는다.
 
 ## 분류

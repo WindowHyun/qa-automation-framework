@@ -4,6 +4,7 @@ import { loginError } from '../data/messages';
 import { PASSWORD, users } from '../data/users';
 import { expect, test } from '../fixtures/test';
 import type { LoginPage } from '../pages/LoginPage';
+import { waitForRender } from '../support/render';
 
 /** 거부: 오류 문구가 표시되고 로그인 화면에 머문다. */
 async function expectRejected(page: Page, loginPage: LoginPage, message: string) {
@@ -109,10 +110,8 @@ test(
     await expect(loginPage.loginButton).toBeVisible();
 
     await page.goBack();
-    // 뒤로가기 전의 화면을 보고 통과하지 않도록, 다시 그려질 때까지(렌더 두 프레임) 기다린다
-    await page.evaluate(
-      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
-    );
+    // 뒤로가기 전의 화면을 보고 통과하지 않도록 기다린다
+    await waitForRender(page);
 
     await expect(loginPage.loginButton).toBeVisible();
     await expect(inventoryPage.items).toHaveCount(0);
