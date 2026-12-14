@@ -19,7 +19,8 @@
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "check": "npm run typecheck && npm run lint"
+    "check": "npm run typecheck && npm run lint",
+    "docs:build": "node scripts/build-docs.mjs"
   },
   "devDependencies": {
     "@playwright/cli": "0.1.26",
@@ -27,6 +28,7 @@
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "eslint-plugin-playwright": "2.12.2",
+    "marked": "18.4.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0"
   }

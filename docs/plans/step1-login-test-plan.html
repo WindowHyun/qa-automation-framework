@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1단계 테스트 기획서: 프레임워크 뼈대 + 로그인</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1b2330;--sub:#5b6676;--line:#dfe3ea;--acc:#1f6f5f}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e7ebf1;--sub:#9aa5b5;--line:#2c3441;--acc:#6fcdb8}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{max-width:820px;margin:auto;padding:12px 16px 48px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+nav a{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px}
+nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px 16px}
+h1{font-size:23px}h2{font-size:17px;color:var(--acc);border-top:1px solid var(--line);padding-top:16px}h3{font-size:15px}
+a{color:var(--acc)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--sub)}
+pre{overflow-x:auto;background:var(--bg);padding:12px;border-radius:8px;font-size:13px}
+code{font-size:13px;overflow-wrap:anywhere}
+figure{margin:14px 0;overflow-x:auto}figure svg{display:block;max-width:100%;min-width:600px;height:auto}
+figcaption{color:var(--sub);font-size:12.5px;margin-top:4px}
+footer{color:var(--sub);font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">목차</a><a href="step1-login-test-plan.html" aria-current="page">1단계 기획</a><a href="step2-shop-test-plan.html">2단계 기획</a><a href="../specs/login.html">로그인 명세</a><a href="../specs/inventory.html">상품 명세</a><a href="../specs/cart.html">장바구니 명세</a><a href="../specs/checkout.html">주문 명세</a></nav>
+<article>
+<h1>1단계 테스트 기획서: 프레임워크 뼈대 + 로그인</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>버전 / 상태</td>
+<td>v0.1 / <strong>완료</strong> (승인 후 실행, 14절)</td>
+</tr>
+<tr>
+<td>작성일</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>기준 문서</td>
+<td><code>docs/qa-framework-plans.html</code> UI 탭</td>
+</tr>
+<tr>
+<td>대상</td>
+<td><a href="https://www.saucedemo.com">https://www.saucedemo.com</a></td>
+</tr>
+<tr>
+<td>작성</td>
+<td>AI 초안, 사람 승인</td>
+</tr>
+</tbody></table></div>
+<h2>1. 목적</h2>
+<ul>
+<li>이후 단계가 그대로 따라갈 프레임워크 구조와 작성 규칙을 확정한다.</li>
+<li>로그인·접근 제어(LOGIN-01~10)를 자동화한다.</li>
+<li>&quot;AI가 만들고, 코드가 실행하고, 사람이 승인한다&quot; 흐름을 한 번 끝까지 돌려 본다.</li>
+</ul>
+<h2>2. 범위</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>포함</th>
+<th>제외</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LOGIN-01~10 (P1 7건, P2 3건)</td>
+<td>상품·장바구니·주문·호환 (2단계)</td>
+</tr>
+<tr>
+<td>프로젝트 설정, Page Object, Fixture</td>
+<td>API (3단계)</td>
+</tr>
+<tr>
+<td>스킬 3종 초안, AI 검토 기록</td>
+<td>GitHub Actions, README (4단계)</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td>Firefox, WebKit, 모바일 (2단계 NF-01·02)</td>
+</tr>
+<tr>
+<td></td>
+<td>P3, 성능, 보안 진단, 화면 비교</td>
+</tr>
+</tbody></table></div>
+<h2>3. 품질 위험과 대응 케이스</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>위험</th>
+<th>영향</th>
+<th>케이스</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>정상 사용자가 로그인하지 못함</td>
+<td>높음</td>
+<td>LOGIN-01</td>
+</tr>
+<tr>
+<td>잘못된 인증 정보가 허용됨</td>
+<td>높음</td>
+<td>05, 06, 07</td>
+</tr>
+<tr>
+<td>잠긴 계정이 접속함</td>
+<td>높음</td>
+<td>08</td>
+</tr>
+<tr>
+<td>로그인 없이 보호 화면에 접근함</td>
+<td>높음</td>
+<td>09, 10</td>
+</tr>
+<tr>
+<td>오류 문구로 계정 존재 여부가 드러남</td>
+<td>중간</td>
+<td>06 (05와 같은 문구)</td>
+</tr>
+<tr>
+<td>필수값 안내가 없거나 틀림</td>
+<td>중간</td>
+<td>02, 03, 04</td>
+</tr>
+</tbody></table></div>
+<h2>4. 케이스 설계</h2>
+<p>탐색 열의 &quot;직접&quot;은 비밀번호 제출이 필요해 사용자가 실행하는 항목이다. AI는 공개 사이트에 비밀번호를 입력하지 않는다. <strong>테스트 실행은 전부 사용자(이후 CI)가 한다.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>우선</th>
+<th>기법</th>
+<th>데이터</th>
+<th>기대 결과 (기준 문서)</th>
+<th>검증 방법</th>
+<th>탐색</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LOGIN-01</td>
+<td>P1</td>
+<td>동등분할</td>
+<td>standard_user</td>
+<td><code>/inventory.html</code> 이동, 상품 6개</td>
+<td>URL, 상품 항목 수 6</td>
+<td>직접</td>
+</tr>
+<tr>
+<td>LOGIN-02</td>
+<td>P1</td>
+<td>필수값</td>
+<td>비밀번호만</td>
+<td>&quot;Username is required&quot;, 화면 유지</td>
+<td>오류 문구, URL 유지</td>
+<td>직접</td>
+</tr>
+<tr>
+<td>LOGIN-03</td>
+<td>P1</td>
+<td>필수값</td>
+<td>아이디만</td>
+<td>&quot;Password is required&quot;</td>
+<td>오류 문구, URL 유지</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>LOGIN-04</td>
+<td>P2</td>
+<td>조합</td>
+<td>없음</td>
+<td>아이디 필수 오류가 먼저</td>
+<td>오류 문구가 아이디 필수</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>LOGIN-05</td>
+<td>P1</td>
+<td>부정</td>
+<td>틀린 비밀번호</td>
+<td>&quot;do not match&quot;</td>
+<td>오류 문구, URL 유지</td>
+<td>직접</td>
+</tr>
+<tr>
+<td>LOGIN-06</td>
+<td>P1</td>
+<td>부정</td>
+<td>없는 아이디</td>
+<td>05와 같은 오류</td>
+<td>05와 <strong>같은 상수</strong>로 전체 일치</td>
+<td>직접</td>
+</tr>
+<tr>
+<td>LOGIN-07a</td>
+<td>P2</td>
+<td>경계</td>
+<td><code>Standard_user</code></td>
+<td>로그인 거부</td>
+<td>오류 표시, URL 유지</td>
+<td>직접</td>
+</tr>
+<tr>
+<td>LOGIN-07b</td>
+<td>P2</td>
+<td>경계</td>
+<td><code>standard_user </code> (뒤 공백)</td>
+<td>로그인 거부</td>
+<td>오류 표시, URL 유지</td>
+<td>직접</td>
+</tr>
+<tr>
+<td>LOGIN-08</td>
+<td>P1</td>
+<td>상태</td>
+<td>locked_out_user</td>
+<td>&quot;locked out&quot;</td>
+<td>오류 문구, URL 유지</td>
+<td>직접</td>
+</tr>
+<tr>
+<td>LOGIN-09</td>
+<td>P1</td>
+<td>권한</td>
+<td>새 세션</td>
+<td>로그인 화면과 접근 오류</td>
+<td>URL, 로그인 버튼, 오류 문구</td>
+<td>AI</td>
+</tr>
+<tr>
+<td>LOGIN-10</td>
+<td>P2</td>
+<td>상태 전이</td>
+<td>standard_user</td>
+<td>로그아웃 후 뒤로가기 시 접근 불가</td>
+<td>로그인 버튼 표시, 상품 항목 0</td>
+<td>직접</td>
+</tr>
+</tbody></table></div>
+<p>LOGIN-07은 데이터가 2개라 테스트는 총 11개다.</p>
+<p><strong>문구 확정 규칙:</strong> 문서는 문구의 일부만 적고 있다. 탐색으로 전체 문장을 확인해 명세에 적고, 승인 후에는 전체 일치로 검증한다. 문서의 일부 문구가 실제 문장에 없으면 고치지 않고 보고한다.</p>
+<h2>5. 구조와 설계 결정</h2>
+<pre><code class="language-text">playwright.config.ts
+package.json, tsconfig.json, eslint.config.mjs, .gitignore
+ui/
+  specs/login.md          추정 명세 (승인 대상)
+  explore/                탐색 시나리오 (login은 사용자가 실행)
+  env/login-page.check.ts 환경 점검
+  pages/                  LoginPage.ts, InventoryPage.ts
+  fixtures/test.ts
+  data/users.ts
+  tests/login.spec.ts
+  mutation/               결함 주입 확인용
+api/                      3단계
+.claude/skills/           qa-test-design, qa-test-authoring, qa-failure-analysis
+docs/                     plans/, ai-review-log.md
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>결정</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>저장소·<code>package.json</code>·설정 파일 1개, 프로젝트로 분리</td>
+<td>UI와 API가 리포트와 CI를 함께 쓴다</td>
+</tr>
+<tr>
+<td>환경 점검 프로젝트를 먼저 실행</td>
+<td>사이트 장애와 테스트 실패를 구분한다 (문서 11절)</td>
+</tr>
+<tr>
+<td>동시 실행 2, 재시도 0</td>
+<td>공개 사이트 부하를 줄이고 간헐 실패를 숨기지 않는다</td>
+</tr>
+<tr>
+<td>대상 URL은 <code>BASE_URL</code>로 교체, 기본값 saucedemo</td>
+<td>문서 2절 &quot;재사용&quot; 목표</td>
+</tr>
+<tr>
+<td>Page Object는 조작과 위치만, 검증은 테스트에</td>
+<td>테스트만 읽어도 기대 결과가 보인다</td>
+</tr>
+<tr>
+<td>ESLint로 고정 대기·skip 차단</td>
+<td>규칙을 사람 기억이 아니라 코드로 지킨다</td>
+</tr>
+</tbody></table></div>
+<h2>6. 작성 규칙</h2>
+<ul>
+<li>선택자: <code>data-test</code>(<code>getByTestId</code>) → role → 그 외는 사유를 주석으로 남긴다.</li>
+<li>테스트 이름은 <code>LOGIN-01 정상 로그인</code> 형식, 태그는 <code>@P1</code> / <code>@P2</code>.</li>
+<li>각 테스트는 독립적이며 실행 순서에 의존하지 않는다.</li>
+<li><code>waitForTimeout</code>, <code>skip</code>, 통과를 위한 기대값 변경은 금지한다.</li>
+<li>실패 시 trace와 스크린샷을 남기고 HTML 리포트를 만든다.</li>
+</ul>
+<h2>7. 작업 순서와 승인 지점</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>작업</th>
+<th>담당</th>
+<th>산출물</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>이 기획서 승인</td>
+<td>사람</td>
+<td><strong>G0</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>뼈대, 스킬 초안, 검토 기록 양식</td>
+<td>AI</td>
+<td>설정 파일, 스킬</td>
+</tr>
+<tr>
+<td>2</td>
+<td>탐색</td>
+<td>AI + 사람</td>
+<td>화면 스냅샷</td>
+</tr>
+<tr>
+<td>3</td>
+<td>추정 명세 작성</td>
+<td>AI</td>
+<td><code>ui/specs/login.md</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>명세 승인</td>
+<td>사람</td>
+<td><strong>G1</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>테스트 작성, 정적 검사</td>
+<td>AI</td>
+<td>코드</td>
+</tr>
+<tr>
+<td>6</td>
+<td>테스트 실행</td>
+<td>사람</td>
+<td>HTML 리포트</td>
+</tr>
+<tr>
+<td>7</td>
+<td>실패 분석, 결함 주입 확인</td>
+<td>AI (실행은 사람)</td>
+<td>분석, 결과</td>
+</tr>
+<tr>
+<td>8</td>
+<td>결과 보고 후 멈춤</td>
+<td>AI</td>
+<td><strong>G2</strong></td>
+</tr>
+</tbody></table></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="AI 작업 흐름과 사람 승인 지점">
+<title>AI 작업 흐름과 사람 승인 지점</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="workflow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="workflow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="299" rx="10" class="d-bg"/>
+<rect x="12" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="76" y="55.5" class="d-text d-title" text-anchor="middle">테스트 기획서</text><text x="76" y="72.5" class="d-text" text-anchor="middle">AI 작성</text>
+<rect x="162" y="30" width="128" height="60" rx="8" class="d-human"/><text x="226" y="55.5" class="d-text d-title" text-anchor="middle">G0 기획 승인</text><text x="226" y="72.5" class="d-text" text-anchor="middle">사람</text>
+<rect x="312" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="376" y="55.5" class="d-text d-title" text-anchor="middle">탐색</text><text x="376" y="72.5" class="d-text" text-anchor="middle">로그인은 사람</text>
+<rect x="462" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="526" y="55.5" class="d-text d-title" text-anchor="middle">추정 명세</text><text x="526" y="72.5" class="d-text" text-anchor="middle">AI 작성</text>
+<rect x="612" y="30" width="128" height="60" rx="8" class="d-human"/><text x="676" y="55.5" class="d-text d-title" text-anchor="middle">G1 명세 승인</text><text x="676" y="72.5" class="d-text" text-anchor="middle">사람</text>
+<path d="M140 60H160" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M290 60H310" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M440 60H460" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M590 60H610" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M676 90V148" class="d-line" marker-end="url(#workflow-arrow)"/>
+<rect x="612" y="150" width="128" height="60" rx="8" class="d-ai"/><text x="676" y="175.5" class="d-text d-title" text-anchor="middle">테스트 생성</text><text x="676" y="192.5" class="d-text" text-anchor="middle">AI 작성</text>
+<rect x="462" y="150" width="128" height="60" rx="8" class="d-code"/><text x="526" y="175.5" class="d-text d-title" text-anchor="middle">실행</text><text x="526" y="192.5" class="d-text" text-anchor="middle">코드 (AI 불필요)</text>
+<rect x="312" y="150" width="128" height="60" rx="8" class="d-ai"/><text x="376" y="175.5" class="d-text d-title" text-anchor="middle">실패 분석</text><text x="376" y="192.5" class="d-text" text-anchor="middle">AI</text>
+<rect x="162" y="150" width="128" height="60" rx="8" class="d-human"/><text x="226" y="175.5" class="d-text d-title" text-anchor="middle">G2 결과 확인</text><text x="226" y="192.5" class="d-text" text-anchor="middle">사람</text>
+<path d="M612 180H592" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M462 180H442" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M312 180H292" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M376 210V236H676V212" class="d-line" marker-end="url(#workflow-arrow)"/>
+<text x="526" y="252" class="d-small" text-anchor="middle">테스트 코드 오류면 고치고 다시 실행</text>
+<rect x="14" y="270" width="14" height="14" rx="3" class="d-ai"/>
+<text x="34" y="281" class="d-small" text-anchor="start">AI</text>
+<rect x="70" y="270" width="14" height="14" rx="3" class="d-human"/>
+<text x="90" y="281" class="d-small" text-anchor="start">사람</text>
+<rect x="140" y="270" width="14" height="14" rx="3" class="d-code"/>
+<text x="160" y="281" class="d-small" text-anchor="start">코드</text>
+</svg>
+<figcaption>작업 순서와 승인 지점</figcaption></figure>
+<h2>8. 테스트 자체의 검증</h2>
+<ul>
+<li>타입 검사, ESLint, <code>playwright test --list</code>(11개 확인)를 통과해야 한다.</li>
+<li>결함 주입: 테스트와 기대값은 그대로 두고, 브라우저가 받는 응답을 바꿔 결함을 흉내 낸다. 해당 테스트가 <strong>실패해야</strong> 통과다.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>주입 결함</th>
+<th>실패해야 하는 케이스</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>아이디 필수 오류 문구 변경</td>
+<td>LOGIN-02, 04</td>
+</tr>
+<tr>
+<td>상품 1개 누락</td>
+<td>LOGIN-01</td>
+</tr>
+<tr>
+<td>잠긴 계정 차단 해제</td>
+<td>LOGIN-08</td>
+</tr>
+</tbody></table></div>
+<p>주입 방식은 사이트의 스크립트 구조에 달려 있어 탐색 때 가능 여부를 확인한다. 안 되면 대안을 제시하고 승인을 받는다.</p>
+<h2>9. 결함·불일치 처리</h2>
+<p>실패는 다음 중 하나로 분류한다: 제품 결함 / 테스트 코드 오류 / 환경 문제 / 명세·문서 불일치.</p>
+<ul>
+<li>테스트 코드 오류만 AI가 수정하고 <code>docs/ai-review-log.md</code>에 남긴다.</li>
+<li>나머지는 ID, 재현 절차, 기대, 실제, 증거(trace·스크린샷)를 붙여 보고한다. 기대값은 사람이 결정하기 전에 바꾸지 않는다.</li>
+</ul>
+<h2>10. 진입·종료 기준</h2>
+<p><strong>진입:</strong> 이 기획서 승인, Node 20 이상(현재 26.15.0), 대상 사이트 접속 가능</p>
+<p><strong>종료:</strong></p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 명세가 승인됐다</li>
+<li><input checked="" disabled="" type="checkbox"> LOGIN-01~10(테스트 11개)이 모두 실행됐고, 실패는 원인이 분류됐다</li>
+<li><input checked="" disabled="" type="checkbox"> P1 7건이 통과했거나, 실패가 제품 결함으로 보고됐다</li>
+<li><input checked="" disabled="" type="checkbox"> 결함 주입 3건이 검출됐다</li>
+<li><input checked="" disabled="" type="checkbox"> AI 결과의 수용·반려가 기록됐다</li>
+</ul>
+<h2>11. 진행 위험</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>위험</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>공개 사이트 장애·변경</td>
+<td>환경 점검 선행, 선택자는 Page Object 한곳에서 관리</td>
+</tr>
+<tr>
+<td>사용자 실행 단계에서 대기 발생</td>
+<td>명령 1줄로 실행, 결과는 파일로 남겨 AI가 읽음</td>
+</tr>
+<tr>
+<td>AI가 현재 동작을 정답으로 삼음</td>
+<td>기대 결과의 기준은 문서, 명세에 근거(문서/탐색)를 구분해 표시</td>
+</tr>
+</tbody></table></div>
+<h2>12. 내려받는 것</h2>
+<ul>
+<li>npm: <code>@playwright/test</code> 1.66.0, <code>@playwright/cli</code> 0.1.26, TypeScript, ESLint 관련 패키지 (프로젝트 안에 설치)</li>
+<li>Playwright 배포 서버: Chromium (약 300MB로 추정)</li>
+</ul>
+<h2>13. 뒤 단계 미결 사항</h2>
+<ul>
+<li>문서의 &quot;10회 연속 실행&quot; 목표와 과도한 반복 금지 규칙의 조정 (2단계)</li>
+<li>실패가 예상되는 ITEM-02, CHK-11을 skip 없이 CI에 표시하는 방법 (2단계)</li>
+</ul>
+<h2>14. 실행 결과 (2026-12-14, 사용자 로컬 실행)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npm run test:ui</code></td>
+<td>12건 통과 (로그인 11 + 환경 점검 1), 실패 0, 8.3초</td>
+</tr>
+<tr>
+<td><code>npm run test:defects</code></td>
+<td>주입 결함 3종 모두 검출 (LOGIN-01, 02, 04, 08)</td>
+</tr>
+<tr>
+<td>문서와의 불일치</td>
+<td>없음</td>
+</tr>
+</tbody></table></div>
+<p>남은 위험:</p>
+<ul>
+<li>1회 실행 결과다. 간헐 실패 여부는 확인하지 않았다.</li>
+<li>LOGIN-03, 05, 06, 07, 09, 10은 결함 주입으로 검증하지 않았다. 특히 LOGIN-10이 보호 화면이 열리는 결함을 잡는지는 확인하지 않았다.</li>
+<li>Chromium만 실행했다.</li>
+</ul>
+</article>
+<footer>이 페이지는 <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/plans/step1-login-test-plan.md">docs/plans/step1-login-test-plan.md</a>에서 생성했습니다.</footer>
+</main>
+</body>
+</html>

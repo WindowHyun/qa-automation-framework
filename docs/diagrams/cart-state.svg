@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-label="장바구니 상태 변화">
+<title>장바구니 상태 변화</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="cart-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="cart-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="289" rx="10" class="d-bg"/>
+<rect x="12" y="110" width="140" height="70" rx="8" class="d-plain"/><text x="82" y="140.5" class="d-text d-title" text-anchor="middle">비어 있음</text><text x="82" y="157.5" class="d-text" text-anchor="middle">배지 없음</text>
+<rect x="212" y="110" width="140" height="70" rx="8" class="d-plain"/><text x="282" y="140.5" class="d-text d-title" text-anchor="middle">1개</text><text x="282" y="157.5" class="d-text" text-anchor="middle">배지 1</text>
+<rect x="412" y="110" width="140" height="70" rx="8" class="d-plain"/><text x="482" y="140.5" class="d-text d-title" text-anchor="middle">2개</text><text x="482" y="157.5" class="d-text" text-anchor="middle">배지 2</text>
+<rect x="608" y="110" width="140" height="70" rx="8" class="d-plain"/><text x="678" y="140.5" class="d-text d-title" text-anchor="middle">6개 (전체)</text><text x="678" y="157.5" class="d-text" text-anchor="middle">배지 6</text>
+<path d="M152 130H210" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="181" y="123" class="d-small" text-anchor="middle">01 담기</text>
+<path d="M352 130H410" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="381" y="123" class="d-small" text-anchor="middle">담기</text>
+<path d="M552 130H606" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="579" y="123" class="d-small" text-anchor="middle">담기</text>
+<path d="M212 162H154" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="182" y="197" class="d-small" text-anchor="middle">03 삭제</text>
+<path d="M412 162H354" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="382" y="197" class="d-small" text-anchor="middle">04 삭제</text>
+<path d="M82 110V52H678V108" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="380" y="44" class="d-small" text-anchor="middle">02 6개 모두 담기</text>
+<path d="M252 180V228H312V182" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="282" y="248" class="d-small" text-anchor="middle">06 상세→목록→장바구니</text>
+<text x="282" y="265" class="d-small" text-anchor="middle">항목 유지, 수량 1</text>
+<path d="M452 180V228H512V182" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="482" y="248" class="d-small" text-anchor="middle">05 새로고침</text>
+<text x="482" y="265" class="d-small" text-anchor="middle">항목과 배지 유지</text>
+</svg>

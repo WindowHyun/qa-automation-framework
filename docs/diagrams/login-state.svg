@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345" role="img" aria-label="로그인과 로그아웃 상태 전이">
+<title>로그인과 로그아웃 상태 전이</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="login-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="login-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="344" rx="10" class="d-bg"/>
+<rect x="60" y="120" width="210" height="80" rx="8" class="d-plain"/><text x="165" y="155.5" class="d-text d-title" text-anchor="middle">로그인 화면</text><text x="165" y="172.5" class="d-text" text-anchor="middle">/</text>
+<rect x="490" y="120" width="210" height="80" rx="8" class="d-plain"/><text x="595" y="155.5" class="d-text d-title" text-anchor="middle">상품 목록</text><text x="595" y="172.5" class="d-text" text-anchor="middle">/inventory.html</text>
+<path d="M270 140H488" class="d-line" marker-end="url(#login-arrow)"/>
+<text x="380" y="132" class="d-small" text-anchor="middle">01 정상 로그인</text>
+<path d="M490 180H272" class="d-line" marker-end="url(#login-arrow)"/>
+<text x="380" y="197" class="d-small" text-anchor="middle">10 Logout</text>
+<text x="380" y="214" class="d-small" text-anchor="middle">(뒤로가기를 눌러도 로그인 화면)</text>
+<path d="M110 120V74H220V118" class="d-line" marker-end="url(#login-arrow)"/>
+<text x="165" y="46" class="d-small" text-anchor="middle">02~08 입력 누락·틀린 값·잠긴 계정</text>
+<text x="165" y="63" class="d-small" text-anchor="middle">오류 표시, 화면 유지</text>
+<rect x="330" y="260" width="190" height="46" rx="8" class="d-plain"/><text x="425" y="287" class="d-text d-title" text-anchor="middle">새 세션</text>
+<path d="M330 283H165V202" class="d-line" marker-end="url(#login-arrow)"/>
+<text x="165" y="328" class="d-small" text-anchor="start">09 /inventory.html 직접 접속 → 접근 오류</text>
+</svg>

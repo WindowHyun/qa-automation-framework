@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="AI 작업 흐름과 사람 승인 지점">
+<title>AI 작업 흐름과 사람 승인 지점</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="workflow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="workflow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="299" rx="10" class="d-bg"/>
+<rect x="12" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="76" y="55.5" class="d-text d-title" text-anchor="middle">테스트 기획서</text><text x="76" y="72.5" class="d-text" text-anchor="middle">AI 작성</text>
+<rect x="162" y="30" width="128" height="60" rx="8" class="d-human"/><text x="226" y="55.5" class="d-text d-title" text-anchor="middle">G0 기획 승인</text><text x="226" y="72.5" class="d-text" text-anchor="middle">사람</text>
+<rect x="312" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="376" y="55.5" class="d-text d-title" text-anchor="middle">탐색</text><text x="376" y="72.5" class="d-text" text-anchor="middle">로그인은 사람</text>
+<rect x="462" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="526" y="55.5" class="d-text d-title" text-anchor="middle">추정 명세</text><text x="526" y="72.5" class="d-text" text-anchor="middle">AI 작성</text>
+<rect x="612" y="30" width="128" height="60" rx="8" class="d-human"/><text x="676" y="55.5" class="d-text d-title" text-anchor="middle">G1 명세 승인</text><text x="676" y="72.5" class="d-text" text-anchor="middle">사람</text>
+<path d="M140 60H160" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M290 60H310" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M440 60H460" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M590 60H610" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M676 90V148" class="d-line" marker-end="url(#workflow-arrow)"/>
+<rect x="612" y="150" width="128" height="60" rx="8" class="d-ai"/><text x="676" y="175.5" class="d-text d-title" text-anchor="middle">테스트 생성</text><text x="676" y="192.5" class="d-text" text-anchor="middle">AI 작성</text>
+<rect x="462" y="150" width="128" height="60" rx="8" class="d-code"/><text x="526" y="175.5" class="d-text d-title" text-anchor="middle">실행</text><text x="526" y="192.5" class="d-text" text-anchor="middle">코드 (AI 불필요)</text>
+<rect x="312" y="150" width="128" height="60" rx="8" class="d-ai"/><text x="376" y="175.5" class="d-text d-title" text-anchor="middle">실패 분석</text><text x="376" y="192.5" class="d-text" text-anchor="middle">AI</text>
+<rect x="162" y="150" width="128" height="60" rx="8" class="d-human"/><text x="226" y="175.5" class="d-text d-title" text-anchor="middle">G2 결과 확인</text><text x="226" y="192.5" class="d-text" text-anchor="middle">사람</text>
+<path d="M612 180H592" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M462 180H442" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M312 180H292" class="d-line" marker-end="url(#workflow-arrow)"/>
+<path d="M376 210V236H676V212" class="d-line" marker-end="url(#workflow-arrow)"/>
+<text x="526" y="252" class="d-small" text-anchor="middle">테스트 코드 오류면 고치고 다시 실행</text>
+<rect x="14" y="270" width="14" height="14" rx="3" class="d-ai"/>
+<text x="34" y="281" class="d-small" text-anchor="start">AI</text>
+<rect x="70" y="270" width="14" height="14" rx="3" class="d-human"/>
+<text x="90" y="281" class="d-small" text-anchor="start">사람</text>
+<rect x="140" y="270" width="14" height="14" rx="3" class="d-code"/>
+<text x="160" y="281" class="d-small" text-anchor="start">코드</text>
+</svg>

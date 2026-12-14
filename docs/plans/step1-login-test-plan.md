@@ -107,6 +107,8 @@ docs/                     plans/, ai-review-log.md
 | 7 | 실패 분석, 결함 주입 확인 | AI (실행은 사람) | 분석, 결과 |
 | 8 | 결과 보고 후 멈춤 | AI | **G2** |
 
+![작업 순서와 승인 지점](../diagrams/workflow.svg)
+
 ## 8. 테스트 자체의 검증
 
 - 타입 검사, ESLint, `playwright test --list`(11개 확인)를 통과해야 한다.

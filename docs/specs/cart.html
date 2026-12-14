@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>추정 명세: 장바구니</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1b2330;--sub:#5b6676;--line:#dfe3ea;--acc:#1f6f5f}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e7ebf1;--sub:#9aa5b5;--line:#2c3441;--acc:#6fcdb8}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{max-width:820px;margin:auto;padding:12px 16px 48px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+nav a{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px}
+nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px 16px}
+h1{font-size:23px}h2{font-size:17px;color:var(--acc);border-top:1px solid var(--line);padding-top:16px}h3{font-size:15px}
+a{color:var(--acc)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--sub)}
+pre{overflow-x:auto;background:var(--bg);padding:12px;border-radius:8px;font-size:13px}
+code{font-size:13px;overflow-wrap:anywhere}
+figure{margin:14px 0;overflow-x:auto}figure svg{display:block;max-width:100%;min-width:600px;height:auto}
+figcaption{color:var(--sub);font-size:12.5px;margin-top:4px}
+footer{color:var(--sub);font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">목차</a><a href="../plans/step1-login-test-plan.html">1단계 기획</a><a href="../plans/step2-shop-test-plan.html">2단계 기획</a><a href="login.html">로그인 명세</a><a href="inventory.html">상품 명세</a><a href="cart.html" aria-current="page">장바구니 명세</a><a href="checkout.html">주문 명세</a></nav>
+<article>
+<h1>추정 명세: 장바구니</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>상태</td>
+<td><strong>승인</strong> (2026-12-14, G1)</td>
+</tr>
+<tr>
+<td>작성일</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>기대 결과 기준</td>
+<td><code>docs/qa-framework-plans.html</code> UI 탭</td>
+</tr>
+<tr>
+<td>탐색</td>
+<td><code>npm run explore:shop</code> (사용자 실행)</td>
+</tr>
+</tbody></table></div>
+<p>근거 표시: <code>문서</code> 기준 문서 / <code>관찰</code> 화면에서 확인 / <code>미확인</code> 탐색에서 실행하지 않음</p>
+<h2>흐름</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-label="장바구니 상태 변화">
+<title>장바구니 상태 변화</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="cart-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="cart-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="289" rx="10" class="d-bg"/>
+<rect x="12" y="110" width="140" height="70" rx="8" class="d-plain"/><text x="82" y="140.5" class="d-text d-title" text-anchor="middle">비어 있음</text><text x="82" y="157.5" class="d-text" text-anchor="middle">배지 없음</text>
+<rect x="212" y="110" width="140" height="70" rx="8" class="d-plain"/><text x="282" y="140.5" class="d-text d-title" text-anchor="middle">1개</text><text x="282" y="157.5" class="d-text" text-anchor="middle">배지 1</text>
+<rect x="412" y="110" width="140" height="70" rx="8" class="d-plain"/><text x="482" y="140.5" class="d-text d-title" text-anchor="middle">2개</text><text x="482" y="157.5" class="d-text" text-anchor="middle">배지 2</text>
+<rect x="608" y="110" width="140" height="70" rx="8" class="d-plain"/><text x="678" y="140.5" class="d-text d-title" text-anchor="middle">6개 (전체)</text><text x="678" y="157.5" class="d-text" text-anchor="middle">배지 6</text>
+<path d="M152 130H210" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="181" y="123" class="d-small" text-anchor="middle">01 담기</text>
+<path d="M352 130H410" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="381" y="123" class="d-small" text-anchor="middle">담기</text>
+<path d="M552 130H606" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="579" y="123" class="d-small" text-anchor="middle">담기</text>
+<path d="M212 162H154" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="182" y="197" class="d-small" text-anchor="middle">03 삭제</text>
+<path d="M412 162H354" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="382" y="197" class="d-small" text-anchor="middle">04 삭제</text>
+<path d="M82 110V52H678V108" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="380" y="44" class="d-small" text-anchor="middle">02 6개 모두 담기</text>
+<path d="M252 180V228H312V182" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="282" y="248" class="d-small" text-anchor="middle">06 상세→목록→장바구니</text>
+<text x="282" y="265" class="d-small" text-anchor="middle">항목 유지, 수량 1</text>
+<path d="M452 180V228H512V182" class="d-line" marker-end="url(#cart-arrow)"/>
+<text x="482" y="248" class="d-small" text-anchor="middle">05 새로고침</text>
+<text x="482" y="265" class="d-small" text-anchor="middle">항목과 배지 유지</text>
+</svg>
+<figcaption>장바구니 상태 변화 (숫자는 CART-번호)</figcaption></figure>
+<h2>선택자 (<code>data-test</code>)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>요소</th>
+<th>선택자</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>담기 / 빼기 (목록)</td>
+<td><code>add-to-cart-&lt;상품&gt;</code> / <code>remove-&lt;상품&gt;</code></td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>배지</td>
+<td><code>shopping-cart-badge</code> (비면 요소가 없음)</td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>장바구니 링크</td>
+<td><code>shopping-cart-link</code></td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>장바구니 항목 / 수량</td>
+<td><code>inventory-item</code> / <code>item-quantity</code></td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>상세에서 담기</td>
+<td><code>add-to-cart</code></td>
+<td>관찰</td>
+</tr>
+</tbody></table></div>
+<p>상품 식별값 예: <code>sauce-labs-backpack</code>, <code>sauce-labs-bike-light</code>.</p>
+<h2>케이스</h2>
+<p>모든 케이스는 빈 장바구니에서 시작하고, 상품은 화면 조작으로 담는다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>우선</th>
+<th>사전조건</th>
+<th>절차</th>
+<th>기대 결과</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CART-01</td>
+<td>P1</td>
+<td>빈 장바구니</td>
+<td>Backpack 담기</td>
+<td>배지 1, 버튼이 Remove</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>CART-02</td>
+<td>P2</td>
+<td>빈 장바구니</td>
+<td>6개 모두 담기</td>
+<td>배지 6, 장바구니에 6개</td>
+<td>문서, 미확인</td>
+</tr>
+<tr>
+<td>CART-03</td>
+<td>P1</td>
+<td>1개 담김</td>
+<td>목록에서 Remove</td>
+<td>배지 없음</td>
+<td>문서, 미확인</td>
+</tr>
+<tr>
+<td>CART-04</td>
+<td>P1</td>
+<td>2개 담김</td>
+<td>장바구니에서 Backpack Remove</td>
+<td>Bike Light 1개만 남고 배지 1</td>
+<td>문서, 미확인</td>
+</tr>
+<tr>
+<td>CART-05</td>
+<td>P2</td>
+<td>2개 담김</td>
+<td>장바구니에서 새로고침</td>
+<td>두 상품과 배지 2 유지</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>CART-06</td>
+<td>P2</td>
+<td>1개 담김</td>
+<td>상세 &gt; 목록 &gt; 장바구니</td>
+<td>항목 유지, 수량 1</td>
+<td>문서, 미확인</td>
+</tr>
+</tbody></table></div>
+<h2>문서와 다른 동작</h2>
+<p>없음. CART-02, 03, 04, 06의 조작은 2026-12-14 테스트 실행에서 기대 결과대로 통과한 것을 확인했다.</p>
+</article>
+<footer>이 페이지는 <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/ui/specs/cart.md">ui/specs/cart.md</a>에서 생성했습니다.</footer>
+</main>
+</body>
+</html>

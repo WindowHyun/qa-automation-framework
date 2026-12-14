@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>추정 명세: 로그인·접근 제어</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1b2330;--sub:#5b6676;--line:#dfe3ea;--acc:#1f6f5f}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e7ebf1;--sub:#9aa5b5;--line:#2c3441;--acc:#6fcdb8}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{max-width:820px;margin:auto;padding:12px 16px 48px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+nav a{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px}
+nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px 16px}
+h1{font-size:23px}h2{font-size:17px;color:var(--acc);border-top:1px solid var(--line);padding-top:16px}h3{font-size:15px}
+a{color:var(--acc)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--sub)}
+pre{overflow-x:auto;background:var(--bg);padding:12px;border-radius:8px;font-size:13px}
+code{font-size:13px;overflow-wrap:anywhere}
+figure{margin:14px 0;overflow-x:auto}figure svg{display:block;max-width:100%;min-width:600px;height:auto}
+figcaption{color:var(--sub);font-size:12.5px;margin-top:4px}
+footer{color:var(--sub);font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">목차</a><a href="../plans/step1-login-test-plan.html">1단계 기획</a><a href="../plans/step2-shop-test-plan.html">2단계 기획</a><a href="login.html" aria-current="page">로그인 명세</a><a href="inventory.html">상품 명세</a><a href="cart.html">장바구니 명세</a><a href="checkout.html">주문 명세</a></nav>
+<article>
+<h1>추정 명세: 로그인·접근 제어</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>상태</td>
+<td><strong>승인</strong> (2026-12-14, G1)</td>
+</tr>
+<tr>
+<td>작성일</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>대상</td>
+<td><a href="https://www.saucedemo.com">https://www.saucedemo.com</a></td>
+</tr>
+<tr>
+<td>기대 결과 기준</td>
+<td><code>docs/qa-framework-plans.html</code> UI 탭</td>
+</tr>
+</tbody></table></div>
+<p>근거 표시: <code>문서</code> 기준 문서 / <code>관찰</code> 화면에서 확인 / <code>스크립트</code> 사이트의 JS 파일에서 확인, 화면 미확인</p>
+<h2>흐름</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345" role="img" aria-label="로그인과 로그아웃 상태 전이">
+<title>로그인과 로그아웃 상태 전이</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="login-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="login-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="344" rx="10" class="d-bg"/>
+<rect x="60" y="120" width="210" height="80" rx="8" class="d-plain"/><text x="165" y="155.5" class="d-text d-title" text-anchor="middle">로그인 화면</text><text x="165" y="172.5" class="d-text" text-anchor="middle">/</text>
+<rect x="490" y="120" width="210" height="80" rx="8" class="d-plain"/><text x="595" y="155.5" class="d-text d-title" text-anchor="middle">상품 목록</text><text x="595" y="172.5" class="d-text" text-anchor="middle">/inventory.html</text>
+<path d="M270 140H488" class="d-line" marker-end="url(#login-arrow)"/>
+<text x="380" y="132" class="d-small" text-anchor="middle">01 정상 로그인</text>
+<path d="M490 180H272" class="d-line" marker-end="url(#login-arrow)"/>
+<text x="380" y="197" class="d-small" text-anchor="middle">10 Logout</text>
+<text x="380" y="214" class="d-small" text-anchor="middle">(뒤로가기를 눌러도 로그인 화면)</text>
+<path d="M110 120V74H220V118" class="d-line" marker-end="url(#login-arrow)"/>
+<text x="165" y="46" class="d-small" text-anchor="middle">02~08 입력 누락·틀린 값·잠긴 계정</text>
+<text x="165" y="63" class="d-small" text-anchor="middle">오류 표시, 화면 유지</text>
+<rect x="330" y="260" width="190" height="46" rx="8" class="d-plain"/><text x="425" y="287" class="d-text d-title" text-anchor="middle">새 세션</text>
+<path d="M330 283H165V202" class="d-line" marker-end="url(#login-arrow)"/>
+<text x="165" y="328" class="d-small" text-anchor="start">09 /inventory.html 직접 접속 → 접근 오류</text>
+</svg>
+<figcaption>로그인과 로그아웃 상태 전이 (숫자는 LOGIN-번호)</figcaption></figure>
+<h2>선택자</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>요소</th>
+<th>선택자</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>아이디</td>
+<td><code>getByTestId(&#39;username&#39;)</code></td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>비밀번호</td>
+<td><code>getByTestId(&#39;password&#39;)</code></td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>Login 버튼</td>
+<td><code>getByTestId(&#39;login-button&#39;)</code></td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>오류 문구</td>
+<td><code>getByTestId(&#39;error&#39;)</code></td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>상품 항목</td>
+<td><code>getByTestId(&#39;inventory-item&#39;)</code></td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>메뉴 버튼</td>
+<td><code>getByRole(&#39;button&#39;, { name: &#39;Open Menu&#39; })</code></td>
+<td>관찰 (클릭 성공)</td>
+</tr>
+<tr>
+<td>Logout</td>
+<td><code>getByTestId(&#39;logout-sidebar-link&#39;)</code></td>
+<td>관찰 (요소 존재), 클릭은 스크립트</td>
+</tr>
+</tbody></table></div>
+<h2>기대 문구</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>키</th>
+<th>전체 문장</th>
+<th>문서의 문구</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E1</td>
+<td><code>Epic sadface: Username is required</code></td>
+<td>Username is required</td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>E2</td>
+<td><code>Epic sadface: Password is required</code></td>
+<td>Password is required</td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>E3</td>
+<td><code>Epic sadface: Username and password do not match any user in this service</code></td>
+<td>do not match</td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>E4</td>
+<td><code>Epic sadface: Sorry, this user has been locked out.</code></td>
+<td>locked out</td>
+<td>관찰</td>
+</tr>
+<tr>
+<td>E5</td>
+<td><code>Epic sadface: You can only access &#39;/inventory.html&#39; when you are logged in.</code></td>
+<td>(접근 오류)</td>
+<td>관찰</td>
+</tr>
+</tbody></table></div>
+<h2>케이스</h2>
+<p>&quot;거부&quot;는 URL이 <code>/</code>로 유지되고 오류 문구가 표시되는 것을 말한다. 오류 문구는 전체 일치로 검증한다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>우선</th>
+<th>사전조건</th>
+<th>절차·데이터</th>
+<th>기대 결과</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LOGIN-01</td>
+<td>P1</td>
+<td>로그인 화면</td>
+<td>standard_user로 로그인</td>
+<td><code>/inventory.html</code>, 상품 6개</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-02</td>
+<td>P1</td>
+<td>로그인 화면</td>
+<td>비밀번호만 입력 &gt; Login</td>
+<td>거부, E1</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-03</td>
+<td>P1</td>
+<td>로그인 화면</td>
+<td>아이디만 입력 &gt; Login</td>
+<td>거부, E2</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-04</td>
+<td>P2</td>
+<td>로그인 화면</td>
+<td>입력 없이 Login</td>
+<td>거부, E1 (아이디 오류가 먼저)</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-05</td>
+<td>P1</td>
+<td>로그인 화면</td>
+<td>standard_user / 틀린 비밀번호</td>
+<td>거부, E3</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-06</td>
+<td>P1</td>
+<td>로그인 화면</td>
+<td>nobody / 정상 비밀번호</td>
+<td>거부, E3 (05와 동일)</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-07a</td>
+<td>P2</td>
+<td>로그인 화면</td>
+<td><code>Standard_user</code></td>
+<td>거부, E3</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-07b</td>
+<td>P2</td>
+<td>로그인 화면</td>
+<td><code>standard_user </code> (뒤 공백)</td>
+<td>거부, E3</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-08</td>
+<td>P1</td>
+<td>로그인 화면</td>
+<td>locked_out_user</td>
+<td>거부, E4</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-09</td>
+<td>P1</td>
+<td>새 세션</td>
+<td><code>/inventory.html</code> 직접 접속</td>
+<td>로그인 화면(<code>/</code>), E5</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>LOGIN-10</td>
+<td>P2</td>
+<td>standard_user 로그인</td>
+<td>메뉴 &gt; Logout &gt; 뒤로가기</td>
+<td>로그인 버튼 표시, 상품 항목 0개</td>
+<td>문서 (<strong>동작 미확인</strong>)</td>
+</tr>
+</tbody></table></div>
+<h2>불일치</h2>
+<p>확인한 범위에서는 없음.</p>
+<h2>미확인</h2>
+<ul>
+<li>없음. LOGIN-10은 탐색에서 관찰하지 못했고(Logout을 링크로 잘못 가정), 2026-12-14 테스트 실행에서 기대 결과대로 통과한 것을 확인했다.</li>
+</ul>
+<h2>탐색 메모</h2>
+<ul>
+<li>비밀번호 없는 탐색: <code>npm run explore:public</code> (LOGIN-03, 04, 09)</li>
+<li>비밀번호 제출 탐색: <code>npm run explore:login</code> (사람이 실행), 결과는 <code>reports/explore-login.txt</code></li>
+<li>로그인 화면 콘솔에 외부 오류 수집 서비스(backtrace)의 401 오류가 뜬다. 케이스의 기대 결과에는 포함하지 않는다.</li>
+<li>결함 주입: 오류 문구가 스크립트 파일 하나(<code>/assets/index-*.js</code>)에 있어 문구 치환 방식이 가능하다. 잠긴 계정 차단 해제는 구현 때 확인한다.</li>
+</ul>
+</article>
+<footer>이 페이지는 <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/ui/specs/login.md">ui/specs/login.md</a>에서 생성했습니다.</footer>
+</main>
+</body>
+</html>

@@ -9,6 +9,10 @@
 
 근거 표시: `문서` 기준 문서 / `관찰` 화면에서 확인 / `미확인` 탐색에서 실행하지 않음
 
+## 흐름
+
+![상품 목록, 정렬, 상세 이동](../../docs/diagrams/inventory-flow.svg)
+
 ## 선택자 (`data-test`, 모두 관찰)
 
 `product-sort-container`, `inventory-item`, `inventory-item-name`, `inventory-item-desc`, `inventory-item-price`, `back-to-products`. 이미지는 `inventory-item` 안의 `img`.

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 330" width="808" height="330" role="img" aria-label="구매 흐름과 취소 경로">
+<title>구매 흐름과 취소 경로</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="purchase-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="purchase-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="807" height="329" rx="10" class="d-bg"/>
+<rect x="12" y="130" width="112" height="76" rx="8" class="d-plain"/><text x="68" y="163.5" class="d-text d-title" text-anchor="middle">상품 목록</text><text x="68" y="180.5" class="d-text" text-anchor="middle">담기</text>
+<rect x="180" y="130" width="112" height="76" rx="8" class="d-plain"/><text x="236" y="163.5" class="d-text d-title" text-anchor="middle">장바구니</text><text x="236" y="180.5" class="d-text" text-anchor="middle">Checkout</text>
+<rect x="348" y="130" width="112" height="76" rx="8" class="d-plain"/><text x="404" y="155" class="d-text d-title" text-anchor="middle">배송정보</text><text x="404" y="172" class="d-text" text-anchor="middle">CHK-01~03</text><text x="404" y="189" class="d-text" text-anchor="middle">필수값 오류</text>
+<rect x="516" y="130" width="112" height="76" rx="8" class="d-plain"/><text x="572" y="155" class="d-text d-title" text-anchor="middle">주문 요약</text><text x="572" y="172" class="d-text" text-anchor="middle">CHK-06·07</text><text x="572" y="189" class="d-text" text-anchor="middle">금액 확인</text>
+<rect x="684" y="130" width="112" height="76" rx="8" class="d-code"/><text x="740" y="155" class="d-text d-title" text-anchor="middle">주문 완료</text><text x="740" y="172" class="d-text" text-anchor="middle">CHK-08</text><text x="740" y="189" class="d-text" text-anchor="middle">NF-01·02</text>
+<path d="M124 168H178" class="d-line" marker-end="url(#purchase-arrow)"/>
+<path d="M292 168H346" class="d-line" marker-end="url(#purchase-arrow)"/>
+<text x="319" y="160" class="d-small" text-anchor="middle">진행</text>
+<path d="M460 168H514" class="d-line" marker-end="url(#purchase-arrow)"/>
+<text x="487" y="160" class="d-small" text-anchor="middle">진행</text>
+<path d="M628 168H682" class="d-line" marker-end="url(#purchase-arrow)"/>
+<text x="655" y="160" class="d-small" text-anchor="middle">Finish</text>
+<path d="M404 206V244H236V208" class="d-line" marker-end="url(#purchase-arrow)"/>
+<text x="320" y="262" class="d-small" text-anchor="middle">CHK-09 Cancel</text>
+<path d="M572 206V288H68V208" class="d-line" marker-end="url(#purchase-arrow)"/>
+<text x="320" y="306" class="d-small" text-anchor="middle">CHK-10 Cancel (항목 유지)</text>
+<path d="M236 130V74H404V128" class="d-badline" marker-end="url(#purchase-bad)"/>
+<text x="320" y="48" class="d-badtext" text-anchor="middle">CHK-11 · DEF-001</text>
+<text x="320" y="65" class="d-badtext" text-anchor="middle">빈 장바구니도 넘어감 (차단 기대)</text>
+</svg>

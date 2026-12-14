@@ -9,6 +9,10 @@
 
 근거 표시: `문서` 기준 문서 / `관찰` 화면에서 확인 / `미확인` 탐색에서 실행하지 않음
 
+## 흐름
+
+![구매 흐름과 취소 경로, 점선은 결함](../../docs/diagrams/purchase-flow.svg)
+
 ## 선택자 (`data-test`, 모두 관찰)
 
 `checkout`, `firstName`, `lastName`, `postalCode`, `continue`, `cancel`, `finish`, `error`, `subtotal-label`, `tax-label`, `total-label`, `complete-header`, `complete-text`

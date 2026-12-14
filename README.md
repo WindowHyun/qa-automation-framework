@@ -70,6 +70,7 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 | `npm run test:env` | 대상 사이트가 열리는지 확인 |
 | `npm run report` | HTML 리포트 열기 |
 | `npm run check` | 타입 검사와 린트 |
+| `npm run docs:build` | 기획서·명세서의 HTML과 그림 생성 ([`docs/index.html`](docs/index.html), 원본은 `.md`) |
 
 대상 주소는 `BASE_URL` 환경 변수로 바꿀 수 있습니다. 공개 사이트이므로 반복 실행은 자제해 주세요.
 코드의 계정과 비밀번호는 SauceDemo 로그인 화면에 게시된 공개 데모 값입니다.
