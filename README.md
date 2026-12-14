@@ -3,6 +3,8 @@
 **AI가 만들고, 코드가 실행하고, 사람이 승인하는** QA 자동화 포트폴리오 프로젝트입니다.
 Playwright + TypeScript로 공개 데모 쇼핑몰 [SauceDemo](https://www.saucedemo.com)의 UI를 검증합니다. (SauceDemo를 만든 Sauce Labs와는 관계없는 개인 프로젝트입니다.)
 
+**📄 [기획서·명세서 보기](https://windowhyun.github.io/qa-automation-framework/)** (작업 흐름과 화면 흐름 그림 포함)
+
 ## 진행 상황
 
 | 단계 | 내용 | 상태 |
