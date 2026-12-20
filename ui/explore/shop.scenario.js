@@ -1,7 +1,7 @@
 // 로그인 이후 화면 탐색. 사람이 실행한다: npm run explore:shop
 // 선택자 이름은 사이트 스크립트의 data-test에서 확인했다. 로그인은 2번(standard_user, problem_user)만 한다.
-async (page) => {
-  const base = page.url(); // run.mjs가 대상 주소를 연 상태로 넘긴다
+// base: run.mjs가 넘기는 기준 주소 ('/'로 끝남)
+async (page, base) => {
   const password = 'secret_sauce';
   const results = [];
   page.setDefaultTimeout(10000);
