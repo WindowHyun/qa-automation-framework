@@ -93,6 +93,20 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  defect-rules:
+    name: UI 결함 주입 규칙이 지금 사이트에 맞는지
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # 로그인하지 않고 공개된 스크립트 파일만 받아 규칙이 1곳씩 맞는지 본다 (요청 2건).
+      # 사이트가 다시 배포돼 규칙이 어긋나면 결함 주입을 돌리기 전에 여기서 알 수 있다.
+      - run: npm run check:defect-rules
+
   known-defects:
     name: 알려진 결함 14개가 여전히 실패하는지
     needs: static

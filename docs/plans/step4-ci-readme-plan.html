@@ -237,6 +237,11 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <td>알려진 결함 14개가 <strong>여전히 실패하는지</strong></td>
 <td><code>npm run verify:known-defects</code></td>
 </tr>
+<tr>
+<td>defect-rules (12-21 추가)</td>
+<td>UI 결함 주입 규칙이 지금 사이트 스크립트에 1곳씩 맞는지 (로그인 없음)</td>
+<td><code>npm run check:defect-rules</code></td>
+</tr>
 </tbody></table></div>
 <h3>4.3 공통 규칙</h3>
 <ul>
@@ -527,8 +532,8 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <ul>
 <li><input disabled="" type="checkbox"> 기획서 승인 (D1~D4)</li>
 <li><input disabled="" type="checkbox"> 3단계 변경이 커밋·푸시됐다</li>
-<li><input disabled="" type="checkbox"> <code>ci.yml</code> 수동 실행이 통과했다 (정적 검사, UI 스모크, API)</li>
-<li><input disabled="" type="checkbox"> <code>nightly.yml</code> 수동 실행이 통과했다 (UI 35개, API 28개, 알려진 결함 14개가 모두 실패로 확인됨)</li>
+<li><input checked="" disabled="" type="checkbox"> <code>ci.yml</code> 수동 실행이 통과했다 (정적 검사, UI 스모크, API)</li>
+<li><input checked="" disabled="" type="checkbox"> <code>nightly.yml</code> 수동 실행이 통과했다 (UI 35개, API 28개, 알려진 결함 14개가 모두 실패로 확인됨)</li>
 <li><input disabled="" type="checkbox"> 보관물에 HTML 리포트가 있고, 알려진 결함 실행에서 trace와 스크린샷이 남았다</li>
 <li><input disabled="" type="checkbox"> 보관물에 토큰과 비밀번호가 없다</li>
 <li><input disabled="" type="checkbox"> Linux에서 나온 실패가 모두 분류·보고됐다</li>
@@ -648,6 +653,85 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </tr>
 </tbody></table></div>
 <p><strong>확인하지 못한 것:</strong> 워크플로 문법과 동작 (GitHub에서 첫 실행 때 확인), Linux에서의 실행, 보관물 내용.</p>
+<h2>12. GitHub 첫 실행 결과 (2026-12-21, Linux, 사용자가 &quot;Run workflow&quot;로 시작)</h2>
+<p>공개 API로 실행 기록과 잡·단계별 결과를 읽었다. <strong>로그와 보관물 내용은 로그인해야 열려서 읽지 못했다.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>워크플로</th>
+<th>결과</th>
+<th>잡 (걸린 시간)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730066989">CI</a></td>
+<td><strong>성공</strong></td>
+<td>정적 검사 15초, UI P1 스모크 56초, API 전체 12초</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730037324">Nightly</a></td>
+<td><strong>성공</strong></td>
+<td>정적 검사 14초, UI 전체 73초, API 전체 18초, 알려진 결함 확인 53초</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730079340">Mutation</a></td>
+<td><strong>실패 (UI 결함 주입)</strong>, API 결함 주입은 성공</td>
+<td>UI 93초 (<code>npm run test:defects</code> 단계가 종료 코드 1), API 27초</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>워크플로 문법 오류는 없었다 (GitHub이 4개를 모두 <code>active</code>로 등록, 첫 실행에서 시작됨).</li>
+<li>비밀 값 검사 단계(API 잡, 알려진 결함 잡)와 알려진 결함 14개 확인 단계가 모두 성공했다. 검사 단계에서 건너뛴 것은 &quot;실패 증거 보관&quot;뿐이며, 실패가 없었으므로 정상이다.</li>
+<li>보관물이 올라온 것은 이름과 크기로 확인했다: <code>ui-smoke-report</code>, <code>api-report</code>, <code>ui-full-report</code>, <code>known-defects</code>(3.2MB, trace와 스크린샷이 들어 있을 것으로 보이나 열어 보지 못함).</li>
+<li>실행 시간은 목표(PR 5분, 매일 10분 이내)보다 짧다. 단, 대기열 시간은 포함하지 않았다.</li>
+</ul>
+<p><strong>UI 결함 주입 실패의 분류: 대상 사이트 변경 (Linux 문제가 아님).</strong> 사용자가 붙여 준 로그의 표는 7건 검출, 3건 <code>주입 실패</code>(LOGIN-01 상품 1개 누락, LOGIN-08 잠긴 계정 차단 해제, LOGIN-10 로그아웃 후 보호 화면 허용)였다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확인</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>지금 사이트의 스크립트(<code>assets/index-BTmmsA38.js</code>)에 규칙 8개를 적용 (이 PC, 로그인 없이 공개 파일만 받음)</td>
+<td>5개는 1곳씩 일치, <strong>3개는 0곳</strong> (<code>missing-item</code>, <code>unlock-user</code>, <code>route-guard</code>). 로그의 <code>주입 실패</code> 3건과 정확히 같다</td>
+</tr>
+<tr>
+<td>12-14의 탐색 기록에 남은 스크립트 이름</td>
+<td><code>assets/index-_YRElQXA.js</code>. 지금은 이름이 다르다</td>
+</tr>
+<tr>
+<td>코드 모양</td>
+<td>옛 규칙은 <code>(0,n.jsx)(...)</code> 형태를 가정하지만 지금 스크립트는 <code>W.jsx(...)</code>이고, 잠긴 계정 확인도 함수 안이 아니라 <code>if(...,Tc.get(tl)===...)</code>에 들어 있다</td>
+</tr>
+</tbody></table></div>
+<p>결론: SauceDemo가 12-14 이후 다시 배포되어 스크립트가 바뀌었고, 옛 코드를 가리키는 규칙 3개가 맞지 않게 됐다. 주입 도구의 &quot;정확히 1곳&quot; 안전장치는 의도대로 동작했다 (맞지 않으면 &quot;검출&quot;이 아니라 &quot;주입 실패&quot;로 표시). 같은 규칙으로 이 PC에서 지금 <code>npm run test:defects</code>를 돌려도 같은 결과가 나올 것이다.</p>
+<p><strong>의미:</strong> README의 &quot;UI 결함 주입 10건 모두 검출&quot;은 2026-12-14의 옛 스크립트 기준이다. 지금 사이트 기준으로는 7건 검출, 3건 판정 불가다. 일반 UI 테스트 35개는 CI에서 모두 통과했으므로 테스트 자체에는 영향이 없다.</p>
+<p><strong>수정 (사용자 승인 후 적용, 2026-12-21):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>변경</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ui/mutation/defects.json</code></td>
+<td>규칙 3개(<code>missing-item</code>, <code>unlock-user</code>, <code>route-guard</code>)를 지금 스크립트 모양에 맞게 고침. 테스트 코드와 기대 결과는 그대로</td>
+</tr>
+<tr>
+<td><code>ui/mutation/check-rules.mjs</code>, <code>npm run check:defect-rules</code></td>
+<td>로그인 없이 공개 첫 화면과 스크립트 파일(요청 2건)을 받아, 규칙이 1곳씩 맞는지와 바꾼 스크립트의 문법을 확인</td>
+</tr>
+<tr>
+<td><code>nightly.yml</code>의 <code>defect-rules</code> 잡</td>
+<td>위 확인을 매일 실행 (기획서 4.2절의 잡 목록에 없던 추가)</td>
+</tr>
+</tbody></table></div>
+<p>로컬 확인 (이 PC, 공개 파일만): 새 규칙은 7개 결함 모두 1곳씩 일치하고 문법 통과. 옛 규칙(수정 전 파일)으로는 3개가 <code>일치 안 함</code>으로 실패하고 종료 코드 1.</p>
+<p><strong>수정 후 사용자 실행 (2026-12-21, Windows):</strong> <code>npm run test:defects</code> <strong>10 / 10 검출</strong> (LOGIN-01, LOGIN-08, LOGIN-10 포함), <code>npm run test:api:defects</code> <strong>8 / 8 검출</strong>. 새 규칙이 실제로 테스트를 <code>expect</code> 실패로 만든다는 것을 확인했다.</p>
+<p><strong>아직 Linux에서는 확인하지 못했다:</strong> 수정을 푸시한 뒤 Mutation과 Nightly의 <code>defect-rules</code> 잡을 GitHub에서 다시 돌려야 한다.</p>
 </article>
 <footer>이 페이지는 <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/plans/step4-ci-readme-plan.md">docs/plans/step4-ci-readme-plan.md</a>에서 생성했습니다.</footer>
 </main>

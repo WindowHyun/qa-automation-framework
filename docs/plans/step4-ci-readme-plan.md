@@ -59,6 +59,7 @@ static이 통과해야 나머지가 시작된다. 린트 오류로 공개 사이
 | ui-full | Chromium, Firefox, WebKit, 모바일 | `npm run test:ui` |
 | api | API 전체 | `npm run test:api` |
 | known-defects | 알려진 결함 14개가 **여전히 실패하는지** | `npm run verify:known-defects` |
+| defect-rules (12-21 추가) | UI 결함 주입 규칙이 지금 사이트 스크립트에 1곳씩 맞는지 (로그인 없음) | `npm run check:defect-rules` |
 
 ### 4.3 공통 규칙
 
@@ -174,8 +175,8 @@ AI는 공개 사이트에 비밀번호를 보내지 않는다. **첫 CI 실행�
 
 - [ ] 기획서 승인 (D1~D4)
 - [ ] 3단계 변경이 커밋·푸시됐다
-- [ ] `ci.yml` 수동 실행이 통과했다 (정적 검사, UI 스모크, API)
-- [ ] `nightly.yml` 수동 실행이 통과했다 (UI 35개, API 28개, 알려진 결함 14개가 모두 실패로 확인됨)
+- [x] `ci.yml` 수동 실행이 통과했다 (정적 검사, UI 스모크, API)
+- [x] `nightly.yml` 수동 실행이 통과했다 (UI 35개, API 28개, 알려진 결함 14개가 모두 실패로 확인됨)
 - [ ] 보관물에 HTML 리포트가 있고, 알려진 결함 실행에서 trace와 스크린샷이 남았다
 - [ ] 보관물에 토큰과 비밀번호가 없다
 - [ ] Linux에서 나온 실패가 모두 분류·보고됐다
@@ -226,3 +227,44 @@ AI는 공개 사이트에 비밀번호를 보내지 않는다. **첫 CI 실행�
 | 기존 테스트 목록 | `--list` | UI 35개, API 28개, 알려진 결함 UI 2개와 API 12개 그대로 |
 
 **확인하지 못한 것:** 워크플로 문법과 동작 (GitHub에서 첫 실행 때 확인), Linux에서의 실행, 보관물 내용.
+
+## 12. GitHub 첫 실행 결과 (2026-12-21, Linux, 사용자가 "Run workflow"로 시작)
+
+공개 API로 실행 기록과 잡·단계별 결과를 읽었다. **로그와 보관물 내용은 로그인해야 열려서 읽지 못했다.**
+
+| 워크플로 | 결과 | 잡 (걸린 시간) |
+|---|---|---|
+| [CI](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730066989) | **성공** | 정적 검사 15초, UI P1 스모크 56초, API 전체 12초 |
+| [Nightly](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730037324) | **성공** | 정적 검사 14초, UI 전체 73초, API 전체 18초, 알려진 결함 확인 53초 |
+| [Mutation](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730079340) | **실패 (UI 결함 주입)**, API 결함 주입은 성공 | UI 93초 (`npm run test:defects` 단계가 종료 코드 1), API 27초 |
+
+- 워크플로 문법 오류는 없었다 (GitHub이 4개를 모두 `active`로 등록, 첫 실행에서 시작됨).
+- 비밀 값 검사 단계(API 잡, 알려진 결함 잡)와 알려진 결함 14개 확인 단계가 모두 성공했다. 검사 단계에서 건너뛴 것은 "실패 증거 보관"뿐이며, 실패가 없었으므로 정상이다.
+- 보관물이 올라온 것은 이름과 크기로 확인했다: `ui-smoke-report`, `api-report`, `ui-full-report`, `known-defects`(3.2MB, trace와 스크린샷이 들어 있을 것으로 보이나 열어 보지 못함).
+- 실행 시간은 목표(PR 5분, 매일 10분 이내)보다 짧다. 단, 대기열 시간은 포함하지 않았다.
+
+**UI 결함 주입 실패의 분류: 대상 사이트 변경 (Linux 문제가 아님).** 사용자가 붙여 준 로그의 표는 7건 검출, 3건 `주입 실패`(LOGIN-01 상품 1개 누락, LOGIN-08 잠긴 계정 차단 해제, LOGIN-10 로그아웃 후 보호 화면 허용)였다.
+
+| 확인 | 결과 |
+|---|---|
+| 지금 사이트의 스크립트(`assets/index-BTmmsA38.js`)에 규칙 8개를 적용 (이 PC, 로그인 없이 공개 파일만 받음) | 5개는 1곳씩 일치, **3개는 0곳** (`missing-item`, `unlock-user`, `route-guard`). 로그의 `주입 실패` 3건과 정확히 같다 |
+| 12-14의 탐색 기록에 남은 스크립트 이름 | `assets/index-_YRElQXA.js`. 지금은 이름이 다르다 |
+| 코드 모양 | 옛 규칙은 `(0,n.jsx)(...)` 형태를 가정하지만 지금 스크립트는 `W.jsx(...)`이고, 잠긴 계정 확인도 함수 안이 아니라 `if(...,Tc.get(tl)===...)`에 들어 있다 |
+
+결론: SauceDemo가 12-14 이후 다시 배포되어 스크립트가 바뀌었고, 옛 코드를 가리키는 규칙 3개가 맞지 않게 됐다. 주입 도구의 "정확히 1곳" 안전장치는 의도대로 동작했다 (맞지 않으면 "검출"이 아니라 "주입 실패"로 표시). 같은 규칙으로 이 PC에서 지금 `npm run test:defects`를 돌려도 같은 결과가 나올 것이다.
+
+**의미:** README의 "UI 결함 주입 10건 모두 검출"은 2026-12-14의 옛 스크립트 기준이다. 지금 사이트 기준으로는 7건 검출, 3건 판정 불가다. 일반 UI 테스트 35개는 CI에서 모두 통과했으므로 테스트 자체에는 영향이 없다.
+
+**수정 (사용자 승인 후 적용, 2026-12-21):**
+
+| 변경 | 내용 |
+|---|---|
+| `ui/mutation/defects.json` | 규칙 3개(`missing-item`, `unlock-user`, `route-guard`)를 지금 스크립트 모양에 맞게 고침. 테스트 코드와 기대 결과는 그대로 |
+| `ui/mutation/check-rules.mjs`, `npm run check:defect-rules` | 로그인 없이 공개 첫 화면과 스크립트 파일(요청 2건)을 받아, 규칙이 1곳씩 맞는지와 바꾼 스크립트의 문법을 확인 |
+| `nightly.yml`의 `defect-rules` 잡 | 위 확인을 매일 실행 (기획서 4.2절의 잡 목록에 없던 추가) |
+
+로컬 확인 (이 PC, 공개 파일만): 새 규칙은 7개 결함 모두 1곳씩 일치하고 문법 통과. 옛 규칙(수정 전 파일)으로는 3개가 `일치 안 함`으로 실패하고 종료 코드 1.
+
+**수정 후 사용자 실행 (2026-12-21, Windows):** `npm run test:defects` **10 / 10 검출** (LOGIN-01, LOGIN-08, LOGIN-10 포함), `npm run test:api:defects` **8 / 8 검출**. 새 규칙이 실제로 테스트를 `expect` 실패로 만든다는 것을 확인했다.
+
+**아직 Linux에서는 확인하지 못했다:** 수정을 푸시한 뒤 Mutation과 Nightly의 `defect-rules` 잡을 GitHub에서 다시 돌려야 한다.

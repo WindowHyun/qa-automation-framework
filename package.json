@@ -13,6 +13,7 @@
     "test:ui:smoke": "playwright test --project=ui-chromium --grep @P1",
     "test:env": "playwright test --project=ui-env",
     "test:defects": "node ui/mutation/verify.mjs",
+    "check:defect-rules": "node ui/mutation/check-rules.mjs",
     "test:list": "playwright test --list",
     "test:api": "playwright test --project=api",
     "test:api:known-defects": "playwright test --project=api-known-defects",

@@ -9,8 +9,8 @@
     "targets": ["LOGIN-01"],
     "replacements": [
       {
-        "pattern": "\\.map\\(\\((\\w+),(\\w+)\\)=>\\(0,(\\w+)\\.jsx\\)\\((\\w+),\\{id:\\1\\.id,image_url:",
-        "replacement": ".slice(1).map(($1,$2)=>(0,$3.jsx)($4,{id:$1.id,image_url:"
+        "pattern": "\\.map\\(\\((\\w+),(\\w+)\\)=>(\\w+)\\.jsx\\((\\w+),\\{id:\\1\\.id,image_url:",
+        "replacement": ".slice(1).map(($1,$2)=>$3.jsx($4,{id:$1.id,image_url:"
       }
     ]
   },
@@ -19,8 +19,8 @@
     "targets": ["LOGIN-08"],
     "replacements": [
       {
-        "pattern": "return (\\w+)\\.get\\((\\w+)\\)===`locked_out_user`",
-        "replacement": "return false"
+        "pattern": ",(\\w+)\\.get\\((\\w+)\\)===`locked_out_user`\\)(?=return \\w+\\.instance\\.send)",
+        "replacement": ",false)"
       },
       { "pattern": "&&(\\w+)!==`locked_out_user`", "replacement": "" }
     ]
@@ -52,7 +52,7 @@
     "targets": ["LOGIN-10"],
     "replacements": [
       {
-        "pattern": "return \\w+\\(\\)\\?(?=\\(0,\\w+\\.jsx\\)\\(\\w+,\\{\\}\\):\\(0,\\w+\\.jsx\\)\\(\\w+,\\{to:\\w+\\.LOGIN)",
+        "pattern": "return function\\(\\)\\{let \\w+=\\w+\\.get\\(\\w+\\);return \\w+\\.includes\\(\\w+\\)&&\\w+!==`locked_out_user`\\}\\(\\)\\?(?=\\w+\\.jsx\\(\\w+,\\{\\}\\):\\w+\\.jsx\\(\\w+,\\{to:\\w+\\.LOGIN)",
         "replacement": "return true?"
       }
     ]

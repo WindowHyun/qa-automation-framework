@@ -15,13 +15,14 @@ Playwright + TypeScript로 공개 데모 사이트 두 곳을 검증합니다: �
 | 자동화한 케이스 | 33건 (P1 16, P2 17) | 35건 (P1 22, P2 13) |
 | 일반 실행 | **35개 통과** (4개 브라우저, 환경 점검 포함) | **28개 통과** (환경 점검 포함) |
 | 알려진 결함 | 테스트 2개, 결함 2개 | 테스트 12개, 결함 8개 |
-| 결함 주입 확인 | 10건 모두 검출 | 8건 모두 검출 |
+| 결함 주입 확인 | 10건 모두 검출 (12-21 규칙 수정 후 재확인) | 8건 모두 검출 |
 | 검증한 날 | 2026-12-14 | 2026-12-21 |
 
 - 실제 사이트에서 **결함 10개**를 찾아 재현 절차와 함께 [기록](docs/defects.md)했습니다.
 - 알려진 결함은 기대 결과를 바꾸지 않고 `@known-defect`로 분리해, 실패가 그대로 드러나게 합니다.
 - 테스트가 정말 결함을 잡는지, 응답을 일부러 틀리게 만들어 확인합니다 (결함 주입).
 - 위 결과는 Windows 로컬 실행입니다. 반복 실행은 UI 3회, API 3회까지 확인했습니다.
+- Linux(GitHub Actions)에서는 2026-12-21에 수동 실행한 CI와 Nightly가 모두 통과했습니다 ([기록](docs/plans/step4-ci-readme-plan.md)). UI 결함 주입 확인은 SauceDemo가 12-14 이후 스크립트를 다시 배포해 규칙 3개가 어긋나 `주입 실패`로 나왔고, 규칙을 고쳐 10건 모두 다시 검출됐습니다 (Windows 실행, Linux 재확인 대기).
 
 ## 작업 흐름
 
@@ -65,6 +66,7 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 | `npm run test:api:known-defects` | API 알려진 결함 12개. **실패해야 정상**입니다 |
 | `npm run verify:known-defects` | 위 두 실행이 모두 실패했는지 확인 |
 | `npm run test:defects`, `npm run test:api:defects` | 결함을 주입하고 테스트가 잡는지 확인 |
+| `npm run check:defect-rules` | UI 결함 주입 규칙이 지금 사이트에 맞는지 확인 (로그인 없음) |
 | `npm run test:env`, `npm run test:api:env` | 대상 사이트가 응답하는지 확인 |
 | `npm run report` | HTML 리포트 열기 |
 | `npm run check` | 타입 검사와 린트 |
@@ -80,7 +82,7 @@ API의 대상 주소는 `api/target.json`에 있고 `API_BASE_URL`, `API_USERNAM
 | 워크플로 | 언제 | 무엇을 |
 |---|---|---|
 | [`ci.yml`](.github/workflows/ci.yml) | PR, 수동 | 타입·린트·문서 최신 확인 → UI P1 스모크(Chromium), API 전체 |
-| [`nightly.yml`](.github/workflows/nightly.yml) | 매일 한국 시간 03시, 수동 | UI 전체(4개 브라우저), API 전체, 알려진 결함 14개가 **여전히 실패하는지** 확인 |
+| [`nightly.yml`](.github/workflows/nightly.yml) | 매일 한국 시간 03시, 수동 | UI 전체(4개 브라우저), API 전체, 알려진 결함 14개가 **여전히 실패하는지** 확인, UI 결함 주입 규칙이 사이트에 맞는지 확인 |
 | [`mutation.yml`](.github/workflows/mutation.yml) | 수동 | 결함 주입 확인 (요청이 많아 자동으로 돌리지 않음) |
 
 - HTML 리포트는 보관물(14일)로 남고, 실패하면 trace와 스크린샷이 함께 올라옵니다.
@@ -154,7 +156,7 @@ docs/          기획서, 명세서, 결함 기록, AI 검토 기록
 - 공개 데모 사이트에 의존하므로 사이트가 바뀌거나 초기화되면 결과가 달라질 수 있습니다.
 - 결함 주입은 UI 10건, API 8건만 확인했습니다. 나머지 케이스가 결함을 잡는지는 확인하지 않았습니다.
 - 안정성은 3회 연속 실행까지 확인했습니다 (10회는 하지 않음).
-- Linux(CI)에서 처음 실행한 결과는 [4단계 기획서](docs/plans/step4-ci-readme-plan.md)의 결과 절에 기록합니다.
+- 결함 주입 규칙은 대상 사이트의 스크립트 모양에 맞춘 것이라 사이트가 다시 배포되면 어긋납니다. 2026-12-21에 UI 규칙 3개가 어긋나 고쳤고(10건 재검출 확인), 매일 실행에서 규칙이 맞는지 먼저 확인합니다 ([기록](docs/plans/step4-ci-readme-plan.md)).
 - 다음 단계 후보: 테스트 코드 리뷰 반영, 결함 주입 범위 확대, 새 알려진 결함이 생길 때의 분류 절차 정리.
 
 ## 문서
