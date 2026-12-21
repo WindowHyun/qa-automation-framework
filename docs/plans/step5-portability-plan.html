@@ -26,7 +26,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </head>
 <body>
 <main>
-<nav><a href="../index.html">목차</a><a href="step1-login-test-plan.html">1단계 기획</a><a href="step2-shop-test-plan.html">2단계 기획</a><a href="step3-api-test-plan.html">3단계 기획</a><a href="step4-ci-readme-plan.html">4단계 기획</a><a href="step5-portability-plan.html" aria-current="page">5단계 기획</a><a href="../specs/login.html">로그인 명세</a><a href="../specs/inventory.html">상품 명세</a><a href="../specs/cart.html">장바구니 명세</a><a href="../specs/checkout.html">주문 명세</a><a href="../specs/auth.html">인증 명세</a><a href="../specs/booking.html">예약 명세</a></nav>
+<nav><a href="../index.html">목차</a><a href="step1-login-test-plan.html">1단계 기획</a><a href="step2-shop-test-plan.html">2단계 기획</a><a href="step3-api-test-plan.html">3단계 기획</a><a href="step4-ci-readme-plan.html">4단계 기획</a><a href="step5-portability-plan.html" aria-current="page">5단계 기획</a><a href="../onboarding/new-site.html">새 사이트 도입</a><a href="../specs/login.html">로그인 명세</a><a href="../specs/inventory.html">상품 명세</a><a href="../specs/cart.html">장바구니 명세</a><a href="../specs/checkout.html">주문 명세</a><a href="../specs/auth.html">인증 명세</a><a href="../specs/booking.html">예약 명세</a></nav>
 <article>
 <h1>5단계 테스트 기획서: 다른 사이트에 적용할 수 있게 만들기</h1>
 <div class="tw"><table>
@@ -38,7 +38,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </thead>
 <tbody><tr>
 <td>버전 / 상태</td>
-<td>v0.1 / <strong>승인</strong> (D1=A, D2=A, D3=A, D4=A, 2026-12-21). 구현은 4단계 완료 후 시작</td>
+<td>v0.1 / <strong>승인</strong> (D1=A, D2=A, D3=A, D4=A, 2026-12-21). 4단계 완료(2026-12-21). <strong>5-1 완료, G1 보고 후 5-2 승인 대기</strong></td>
 </tr>
 <tr>
 <td>작성일</td>
@@ -54,7 +54,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </tr>
 <tr>
 <td>선행</td>
-<td>4단계 완료 (CI 첫 실행 결과 기록 포함)</td>
+<td>4단계 완료 (CI 첫 실행 결과 기록 포함). <strong>충족 (2026-12-21)</strong></td>
 </tr>
 </tbody></table></div>
 <h2>1. 목적</h2>
@@ -531,10 +531,10 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <p><strong>종료:</strong></p>
 <ul>
 <li><input disabled="" type="checkbox"> 기획서 승인 (D1~D4)</li>
-<li><input disabled="" type="checkbox"> 이동 전후 테스트 목록이 같다</li>
-<li><input disabled="" type="checkbox"> 기존 두 사이트의 사용자 재실행 결과가 이전과 같다</li>
-<li><input disabled="" type="checkbox"> 알려진 결함 확인이 고정 숫자 없이 동작한다</li>
-<li><input disabled="" type="checkbox"> 도입 체크리스트와 템플릿, 폴더 뼈대 명령이 있다</li>
+<li><input checked="" disabled="" type="checkbox"> 이동 전후 테스트 목록이 같다 (77건, 12절)</li>
+<li><input checked="" disabled="" type="checkbox"> 기존 두 사이트의 사용자 재실행 결과가 이전과 같다 (12.5절)</li>
+<li><input checked="" disabled="" type="checkbox"> 알려진 결함 확인이 고정 숫자 없이 동작한다 (12절)</li>
+<li><input checked="" disabled="" type="checkbox"> 도입 체크리스트와 템플릿, 폴더 뼈대 명령이 있다 (12절)</li>
 <li><input disabled="" type="checkbox"> 세 번째 사이트 명세가 승인됐고 테스트가 실행됐다 (UI·API)</li>
 <li><input disabled="" type="checkbox"> 세 번째 사이트의 실패가 분류되고, 결함은 재현 절차와 함께 기록됐다</li>
 <li><input disabled="" type="checkbox"> 공통 파일 수정 횟수와 이유가 기록됐다</li>
@@ -581,6 +581,197 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <li>Toolshop 접속 (D2=A): 연습용으로 공개된 호스팅 주소. 내려받는 파일은 없다.</li>
 <li>D2=B를 고르면 Docker 이미지 (1.5GB 미만).</li>
 </ul>
+<h2>12. 5-1 구조 일반화 결과 (2026-12-21)</h2>
+<p>기획서 7절 순서 1~3, 5의 AI 담당분이다. 4번(기존 두 사이트의 사용자 재실행)은 아직 하지 않았다. <strong>G1 대기.</strong></p>
+<h3>12.1 바꾼 것</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>영역</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>폴더</td>
+<td><code>ui/</code> → <code>sites/saucedemo/ui/</code>, <code>api/</code> → <code>sites/restful-booker/api/</code> (<code>git mv</code>). 사이트 설정은 <code>sites/&lt;이름&gt;/site.json</code>, 인자 없이 쓰는 기본 사이트는 <code>sites/defaults.json</code></td>
+</tr>
+<tr>
+<td>설정</td>
+<td><code>playwright.config.ts</code>가 <code>sites/*/site.json</code>을 읽어 프로젝트를 만든다. 프로젝트 이름은 <code>&lt;사이트&gt;/&lt;기존 이름&gt;</code>. 사이트를 더해도 이 파일은 고치지 않는다</td>
+</tr>
+<tr>
+<td>실행</td>
+<td><code>scripts/run-tests.mjs</code>가 <code>--site=&lt;이름&gt;</code>으로 사이트를 고른다. <code>npm run test:ui</code> 등 기존 명령은 인자 없이 그대로 동작한다</td>
+</tr>
+<tr>
+<td>알려진 결함 확인</td>
+<td>고정 숫자(2, 12)를 없앴다. 알려진 결함 프로젝트의 <code>--list</code>(태그가 붙은 테스트)와 실행 결과가 같은지 비교한다</td>
+</tr>
+<tr>
+<td>비밀 값 검사</td>
+<td>사이트 설정의 비밀번호 환경 변수, 공개 데모 파일, 사이트별 패턴을 읽는다</td>
+</tr>
+<tr>
+<td>결함 주입</td>
+<td>실행기와 판정표를 <code>scripts/verify-defects.mjs</code> 하나로 합쳤다. 규칙(<code>defects.json</code>)과 주입 방식(<code>inject.ts</code>, <code>proxy.mjs</code>, <code>check-rules.mjs</code>)은 사이트 폴더에 남겼다</td>
+</tr>
+<tr>
+<td>탐색</td>
+<td>UI 탐색 실행기를 <code>scripts/explore-ui.mjs</code>로 공통화했다. 시나리오와 API 탐색 요청은 사이트 폴더에 있다</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>세 워크플로의 UI·API·알려진 결함·규칙 확인 잡을 <code>matrix</code>로 바꿨다. 사이트를 더하는 것은 목록에 이름 한 줄이다. 보관물 이름에 사이트 이름이 붙는다</td>
+</tr>
+<tr>
+<td>도입</td>
+<td><code>docs/onboarding/new-site.md</code>, <code>docs/plans/_template.md</code>, <code>docs/specs/_template.md</code>, <code>npm run site:new</code> (5-2에서 쓰므로 5-1에 포함)</td>
+</tr>
+<tr>
+<td>문서·스킬</td>
+<td>README, <code>docs/index.md</code>, 스킬 3개, 명세 링크의 경로. 1~4단계 기획서의 경로는 당시 기준 그대로 둔다</td>
+</tr>
+</tbody></table></div>
+<h3>12.2 기획서와 달라진 점</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>기획서</th>
+<th>실제</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4.1 <code>site.json</code>에 주소, 선택자 속성, 계정 변수, 비밀 값 패턴</td>
+<td><code>ui.crossBrowserGrep</code>, <code>ui.mobileSpec</code>, <code>credentials.userEnv</code>를 더했다</td>
+<td>설정에 있던 <code>@NF-01</code>과 <code>mobile.spec.ts</code>가 SauceDemo용 값이라 코드에 둘 수 없었다. <code>userEnv</code>는 API 결함 주입 프록시가 계정을 만들 때 필요하다</td>
+</tr>
+<tr>
+<td>4.2 기본 사이트는 &quot;설정에서 정한다&quot;</td>
+<td><code>sites/defaults.json</code> (UI, API 각각)</td>
+<td>사이트마다 UI·API 유무가 달라 하나의 값으로 정할 수 없다</td>
+</tr>
+<tr>
+<td>4.7 엔진은 공통, 규칙은 사이트 폴더</td>
+<td>위와 같이 실행기만 공통, 주입 방식은 사이트 폴더</td>
+<td><code>inject.ts</code>는 SauceDemo의 스크립트 위치(<code>assets/index-*.js</code>)를, <code>proxy.mjs</code>는 Restful-Booker의 요청 형태를 코드에 담고 있다</td>
+</tr>
+<tr>
+<td>이동은 이름 변경과 import 경로 수정만</td>
+<td>내용을 바꾼 파일 9개 (12.3)</td>
+<td>경로·환경 변수 이름이 코드에 있었다</td>
+</tr>
+<tr>
+<td>알려진 결함 결과 파일 <code>results-known-defects.json</code></td>
+<td><code>results-&lt;사이트&gt;-&lt;ui|api&gt;-known-defects.json</code></td>
+<td>사이트가 여럿이면 이름이 겹친다. 결함 주입 결과도 <code>defect-check-&lt;사이트&gt;-&lt;종류&gt;.json</code></td>
+</tr>
+</tbody></table></div>
+<h3>12.3 이동 전후 확인 (AI 실행)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확인</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--list</code> 이동 전후</td>
+<td><strong>77건 동일</strong> (프로젝트 이름에서 사이트 접두어, 파일 경로에서 <code>sites/&lt;사이트&gt;/</code>를 뺀 뒤 제목·태그·파일 비교)</td>
+</tr>
+<tr>
+<td>작업별 목록</td>
+<td>ui 35, ui-smoke 18, ui-env 1, ui-known-defects 4(결함 2+환경 1+로그인 준비 1), api 28, api-env 1, api-known-defects 13(결함 12+환경 1), api-stability 28·82. 이동 전과 같다</td>
+</tr>
+<tr>
+<td><code>git diff -M</code></td>
+<td>이름 변경 50건 중 41건이 <strong>100% 동일</strong>. <code>tests/</code>, <code>pages/</code>, <code>schemas/</code>, <code>clients/</code>, 기대 문구·상품 데이터 파일은 한 줄도 바뀌지 않았다</td>
+</tr>
+<tr>
+<td>내용이 바뀐 이름 변경 9건</td>
+<td><code>users.ts</code>(+3 −3: <code>PASSWORD</code>를 <code>UI_PASSWORD</code> 환경 변수로 덮어쓸 수 있게, 로그인 상태 파일 경로에 사이트 이름), <code>explore.mjs</code>(+4 −4: 주소를 <code>site.json</code>에서), <code>check-rules.mjs</code>(+4 −3: 주소를 <code>site.json</code>에서), 명세 6개(각 +1 −1: 그림과 코드 경로 링크). 기대 결과는 그대로</td>
+</tr>
+<tr>
+<td>삭제 5건</td>
+<td><code>ui/target.json</code>, <code>api/target.json</code>(주소는 <code>site.json</code>으로), <code>ui/mutation/verify.mjs</code>, <code>api/mutation/verify.mjs</code>, <code>ui/explore/run.mjs</code>(공통 스크립트로)</td>
+</tr>
+<tr>
+<td>정적 검사</td>
+<td><code>npm run check</code>(타입·린트), <code>docs:check</code> 통과</td>
+</tr>
+<tr>
+<td>알려진 결함 확인 시나리오 7건</td>
+<td>실제 <code>--list</code>로 만든 가짜 결과 파일로 확인, 모두 기대대로: 전부 실패(통과), 하나가 통과(실패), 하나가 시간 초과(실패), 환경 점검 실패(실패), <strong>태그는 있는데 실행 결과에 없음(실패, 새로 추가)</strong>, <strong>실행 결과에는 있는데 목록에 없음(실패, 새로 추가)</strong>, 결과 파일 없음(실패). 목록에서 구한 알려진 결함은 14개(UI 2, API 12)로 이전 숫자와 같다</td>
+</tr>
+<tr>
+<td>비밀 값 검사</td>
+<td>심은 값 4종(토큰, Basic, 데모 비밀번호, <code>UI_PASSWORD</code> 환경 변수 값)을 모두 잡고, 가린 값과 환경 변수가 없는 경우는 통과</td>
+</tr>
+<tr>
+<td>폴더 뼈대 명령</td>
+<td>임시 사이트 <code>zz-sample</code>을 만들어 <code>check</code>와 <code>--list</code>가 통과함을 확인(환경 점검 2건 추가), 알려진 결함 확인은 &quot;확인할 것 없음&quot;으로 통과. 확인 뒤 폴더를 지웠다</td>
+</tr>
+<tr>
+<td>새 폴더에 복사</td>
+<td>커밋하지 않은 작업 트리를 빈 폴더에 복사해 <code>npm ci</code>, <code>check</code>, <code>docs:check</code>, <code>test:list</code>(77건), <code>site:new</code> 뒤 <code>check</code>·목록(79건) 통과</td>
+</tr>
+<tr>
+<td>로그인 없는 실제 확인</td>
+<td><code>npm run check:defect-rules</code>(공개 첫 화면과 스크립트 파일 2건): 규칙 7개 모두 1곳씩 일치, 문법 통과</td>
+</tr>
+</tbody></table></div>
+<h3>12.4 확인하지 못한 것</h3>
+<ul>
+<li>로그인하는 실행은 AI가 하지 않았다. 사용자의 재실행 결과는 12.5절.</li>
+<li>GitHub Actions의 <code>matrix</code> 워크플로는 아직 실행하지 않았다. YAML 문법 검사기가 없어 눈으로 확인했다. 푸시 뒤 Nightly, CI, Mutation을 수동 실행해 확인한다.</li>
+<li><code>--site</code>로 두 번째 UI 사이트를 고르는 경로는 5-2에서 처음 실제로 쓴다.</li>
+</ul>
+<h3>12.5 기존 두 사이트의 사용자 재실행 (2026-12-21, Windows)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>실행</th>
+<th>이전</th>
+<th>이번</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>test:ui</code></td>
+<td>35 통과</td>
+<td><strong>35 통과</strong> (40초)</td>
+</tr>
+<tr>
+<td><code>test:known-defects</code></td>
+<td>2 실패</td>
+<td><strong>2 실패</strong> (CHK-11, ITEM-02. 실패 이유도 이전 결함 기록과 같다)</td>
+</tr>
+<tr>
+<td><code>test:defects</code></td>
+<td>10/10 검출</td>
+<td><strong>10/10 검출</strong></td>
+</tr>
+<tr>
+<td><code>test:api</code></td>
+<td>28 통과</td>
+<td><strong>28 통과</strong> (15초)</td>
+</tr>
+<tr>
+<td><code>test:api:known-defects</code></td>
+<td>12 실패</td>
+<td><strong>12 실패</strong> (환경 점검 1건 통과)</td>
+</tr>
+<tr>
+<td><code>test:api:defects</code></td>
+<td>8/8 검출</td>
+<td><strong>8/8 검출</strong></td>
+</tr>
+<tr>
+<td><code>verify:known-defects</code></td>
+<td>14개 모두 실패</td>
+<td>아래 참고</td>
+</tr>
+</tbody></table></div>
+<p><strong><code>verify:known-defects</code> 첫 실행은 실패했고, 원인은 확인하지 못했다.</strong> UI는 통과했고 API는 &quot;환경 점검·로그인 준비가 통과하지 않았다 (상태: none)&quot;으로 실패했다. 사용자는 여러 터미널에서 실행을 동시에 돌렸고, 확인 스크립트가 실행 중이거나 중단된 API 알려진 결함 실행의 결과 파일을 읽었을 가능성이 있다. 이 가설은 증거가 없다. 실행이 모두 끝난 뒤 사용자가 만든 실제 결과 파일(UI 17:31, API 17:34)로 AI가 다시 돌리자 <strong>14개 모두 실패(정상)로 통과했다.</strong> 스크립트는 &quot;통과하지 않은 환경 점검&quot;을 막는 것이 설계이므로 동작은 의도대로이지만, 어떤 파일을 읽었는지 확인하지 못했다. 재발하면 결과 파일을 그대로 보존해 분석한다.</p>
 </article>
 <footer>이 페이지는 <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/plans/step5-portability-plan.md">docs/plans/step5-portability-plan.md</a>에서 생성했습니다.</footer>
 </main>

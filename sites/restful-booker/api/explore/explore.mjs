@@ -1,6 +1,6 @@
 // 정상 요청의 응답 형식을 수집한다. 부정 케이스는 보내지 않는다 (3단계 기획서 7절).
-//   node api/explore/explore.mjs public  인증 없는 요청 (ping, 예약 생성 2건, 조회)
-//   node api/explore/explore.mjs auth    인증이 필요한 요청. 사람이 실행한다
+//   npm run explore:api:public  인증 없는 요청 (ping, 예약 생성 2건, 조회)
+//   npm run explore:api         인증이 필요한 요청. 사람이 실행한다
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { request } from '@playwright/test';
 
@@ -8,11 +8,11 @@ const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url
 
 const mode = process.argv[2];
 if (mode !== 'public' && mode !== 'auth') {
-  console.error('사용법: node api/explore/explore.mjs public|auth');
+  console.error('사용법: npm run explore:api:public | explore:api');
   process.exit(1);
 }
 
-const baseURL = process.env.API_BASE_URL ?? readJson('../target.json').baseURL;
+const baseURL = process.env.API_BASE_URL ?? readJson('../../site.json').api.baseURL;
 const context = await request.newContext({
   baseURL,
   extraHTTPHeaders: { Accept: 'application/json' },

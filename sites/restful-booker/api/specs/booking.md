@@ -11,7 +11,7 @@
 
 ## 흐름
 
-![예약의 상태 변화와 막혀야 하는 요청](../../docs/diagrams/booking-lifecycle.svg)
+![예약의 상태 변화와 막혀야 하는 요청](../../../../docs/diagrams/booking-lifecycle.svg)
 
 ## 관찰한 응답
 

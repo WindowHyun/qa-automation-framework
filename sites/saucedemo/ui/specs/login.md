@@ -11,7 +11,7 @@
 
 ## 흐름
 
-![로그인과 로그아웃 상태 전이 (숫자는 LOGIN-번호)](../../docs/diagrams/login-state.svg)
+![로그인과 로그아웃 상태 전이 (숫자는 LOGIN-번호)](../../../../docs/diagrams/login-state.svg)
 
 ## 선택자
 

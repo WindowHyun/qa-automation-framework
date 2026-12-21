@@ -18,7 +18,7 @@
 
 ## 케이스
 
-"정상 계정"은 공개 데모 계정이다 (`api/data/demo-account.json`, 환경 변수 `API_USERNAME`·`API_PASSWORD`로 교체).
+"정상 계정"은 공개 데모 계정이다 (`sites/restful-booker/api/data/demo-account.json`, 환경 변수 `API_USERNAME`·`API_PASSWORD`로 교체).
 
 | ID | 우선 | 사전조건 | 요청·데이터 | 기대 결과 | 근거 |
 |---|---|---|---|---|---|

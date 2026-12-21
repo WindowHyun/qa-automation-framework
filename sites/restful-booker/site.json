@@ -1,0 +1,13 @@
+{
+  "name": "restful-booker",
+  "ui": null,
+  "api": {
+    "baseURL": "https://restful-booker.herokuapp.com"
+  },
+  "credentials": {
+    "userEnv": "API_USERNAME",
+    "passwordEnv": "API_PASSWORD",
+    "publicDemoFile": "api/data/demo-account.json"
+  },
+  "secretPatterns": []
+}

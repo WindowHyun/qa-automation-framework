@@ -26,7 +26,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </head>
 <body>
 <main>
-<nav><a href="../index.html">목차</a><a href="step1-login-test-plan.html">1단계 기획</a><a href="step2-shop-test-plan.html">2단계 기획</a><a href="step3-api-test-plan.html">3단계 기획</a><a href="step4-ci-readme-plan.html" aria-current="page">4단계 기획</a><a href="step5-portability-plan.html">5단계 기획</a><a href="../specs/login.html">로그인 명세</a><a href="../specs/inventory.html">상품 명세</a><a href="../specs/cart.html">장바구니 명세</a><a href="../specs/checkout.html">주문 명세</a><a href="../specs/auth.html">인증 명세</a><a href="../specs/booking.html">예약 명세</a></nav>
+<nav><a href="../index.html">목차</a><a href="step1-login-test-plan.html">1단계 기획</a><a href="step2-shop-test-plan.html">2단계 기획</a><a href="step3-api-test-plan.html">3단계 기획</a><a href="step4-ci-readme-plan.html" aria-current="page">4단계 기획</a><a href="step5-portability-plan.html">5단계 기획</a><a href="../onboarding/new-site.html">새 사이트 도입</a><a href="../specs/login.html">로그인 명세</a><a href="../specs/inventory.html">상품 명세</a><a href="../specs/cart.html">장바구니 명세</a><a href="../specs/checkout.html">주문 명세</a><a href="../specs/auth.html">인증 명세</a><a href="../specs/booking.html">예약 명세</a></nav>
 <article>
 <h1>4단계 테스트 기획서: CI와 README</h1>
 <div class="tw"><table>
@@ -38,7 +38,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </thead>
 <tbody><tr>
 <td>버전 / 상태</td>
-<td>v0.1 / <strong>승인</strong> (D1=A, D2=A, D3=A, D4=A, 2026-12-21)</td>
+<td>v0.1 / <strong>완료</strong> (승인 D1=A, D2=A, D3=A, D4=A. 결과는 11~13절, 2026-12-21)</td>
 </tr>
 <tr>
 <td>작성일</td>
@@ -530,17 +530,17 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </tbody></table></div>
 <p><strong>종료:</strong></p>
 <ul>
-<li><input disabled="" type="checkbox"> 기획서 승인 (D1~D4)</li>
-<li><input disabled="" type="checkbox"> 3단계 변경이 커밋·푸시됐다</li>
+<li><input checked="" disabled="" type="checkbox"> 기획서 승인 (D1~D4)</li>
+<li><input checked="" disabled="" type="checkbox"> 3단계 변경이 커밋·푸시됐다</li>
 <li><input checked="" disabled="" type="checkbox"> <code>ci.yml</code> 수동 실행이 통과했다 (정적 검사, UI 스모크, API)</li>
 <li><input checked="" disabled="" type="checkbox"> <code>nightly.yml</code> 수동 실행이 통과했다 (UI 35개, API 28개, 알려진 결함 14개가 모두 실패로 확인됨)</li>
-<li><input disabled="" type="checkbox"> 보관물에 HTML 리포트가 있고, 알려진 결함 실행에서 trace와 스크린샷이 남았다</li>
-<li><input disabled="" type="checkbox"> 보관물에 토큰과 비밀번호가 없다</li>
-<li><input disabled="" type="checkbox"> Linux에서 나온 실패가 모두 분류·보고됐다</li>
-<li><input disabled="" type="checkbox"> 새 폴더에 복제해 README대로 설치·검사·목록 확인이 된다</li>
-<li><input disabled="" type="checkbox"> README의 숫자와 링크가 마지막 실행 결과와 같다</li>
-<li><input disabled="" type="checkbox"> AI 결과의 수용·반려가 기록됐다</li>
-<li><input disabled="" type="checkbox"> 기존 테스트 목록(UI 35개, API 28개 + 알려진 결함)과 기대 결과가 그대로다</li>
+<li><input checked="" disabled="" type="checkbox"> 보관물에 HTML 리포트가 있고, 알려진 결함 실행에서 trace와 스크린샷이 남았다 (사용자가 Nightly의 <code>known-defects</code> 보관물을 내려받아 <code>trace.zip</code>과 <code>.png</code> 확인)</li>
+<li><input checked="" disabled="" type="checkbox"> 보관물에 토큰과 비밀번호가 없다 (올리기 전 검사 단계가 CI·Nightly에서 모두 통과. 보관물을 직접 열어 보지는 못함)</li>
+<li><input checked="" disabled="" type="checkbox"> Linux에서 나온 실패가 모두 분류·보고됐다</li>
+<li><input checked="" disabled="" type="checkbox"> 새 폴더에 복제해 README대로 설치·검사·목록 확인이 된다 (GitHub에서 <code>git clone</code> 후 <code>npm ci</code>, <code>check</code>, <code>docs:check</code>, 목록, 규칙 일치 확인 통과)</li>
+<li><input checked="" disabled="" type="checkbox"> README의 숫자와 링크가 마지막 실행 결과와 같다</li>
+<li><input checked="" disabled="" type="checkbox"> AI 결과의 수용·반려가 기록됐다</li>
+<li><input checked="" disabled="" type="checkbox"> 기존 테스트 목록(UI 35개, API 28개 + 알려진 결함)과 기대 결과가 그대로다</li>
 </ul>
 <h2>9. 진행 위험</h2>
 <div class="tw"><table>
@@ -732,6 +732,37 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <p>로컬 확인 (이 PC, 공개 파일만): 새 규칙은 7개 결함 모두 1곳씩 일치하고 문법 통과. 옛 규칙(수정 전 파일)으로는 3개가 <code>일치 안 함</code>으로 실패하고 종료 코드 1.</p>
 <p><strong>수정 후 사용자 실행 (2026-12-21, Windows):</strong> <code>npm run test:defects</code> <strong>10 / 10 검출</strong> (LOGIN-01, LOGIN-08, LOGIN-10 포함), <code>npm run test:api:defects</code> <strong>8 / 8 검출</strong>. 새 규칙이 실제로 테스트를 <code>expect</code> 실패로 만든다는 것을 확인했다.</p>
 <p><strong>아직 Linux에서는 확인하지 못했다:</strong> 수정을 푸시한 뒤 Mutation과 Nightly의 <code>defect-rules</code> 잡을 GitHub에서 다시 돌려야 한다.</p>
+<h2>13. 수정 후 GitHub 재실행 결과 (2026-12-21, 커밋 <code>cc4660d</code>, Linux)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>워크플로</th>
+<th>결과</th>
+<th>잡 (걸린 시간)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732372901">Mutation</a></td>
+<td><strong>성공</strong></td>
+<td>UI 결함 주입 95초, API 결함 주입 25초</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732384777">Nightly</a></td>
+<td><strong>성공</strong></td>
+<td>정적 검사 11초, UI 전체 67초, API 13초, 알려진 결함 확인 60초, <strong>UI 결함 주입 규칙 확인 17초 (처음 실행)</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732393496">CI</a></td>
+<td><strong>성공</strong></td>
+<td>정적 검사 16초, UI 스모크 42초, API 13초</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>UI 결함 주입 잡은 10건 중 하나라도 검출하지 못하면 실패하도록 만들어져 있다. 성공했으므로 Linux에서도 <strong>10 / 10 검출</strong>이다 (표 자체는 로그인해야 열려 읽지 못했다).</li>
+<li>3개 워크플로 모두 정적 검사, 테스트, 확인 단계에 실패가 없다.</li>
+<li>실패가 있었던 것은 첫 Mutation 실행 하나뿐이고, 원인은 대상 사이트 변경으로 분류해 규칙을 고쳤다 (12절).</li>
+</ul>
+<p><strong>보관물 확인:</strong> 사용자가 Nightly의 <code>known-defects</code> 보관물을 내려받아 <code>trace.zip</code>과 <code>.png</code>가 들어 있음을 확인했다 (HTML 리포트 폴더는 이름과 크기로만 확인).</p>
 </article>
 <footer>이 페이지는 <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/plans/step4-ci-readme-plan.md">docs/plans/step4-ci-readme-plan.md</a>에서 생성했습니다.</footer>
 </main>

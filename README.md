@@ -15,14 +15,14 @@ Playwright + TypeScript로 공개 데모 사이트 두 곳을 검증합니다: �
 | 자동화한 케이스 | 33건 (P1 16, P2 17) | 35건 (P1 22, P2 13) |
 | 일반 실행 | **35개 통과** (4개 브라우저, 환경 점검 포함) | **28개 통과** (환경 점검 포함) |
 | 알려진 결함 | 테스트 2개, 결함 2개 | 테스트 12개, 결함 8개 |
-| 결함 주입 확인 | 10건 모두 검출 (12-21 규칙 수정 후 재확인) | 8건 모두 검출 |
+| 결함 주입 확인 | 10건 모두 검출 (12-21 규칙 수정 후 재확인, Linux 포함) | 8건 모두 검출 |
 | 검증한 날 | 2026-12-14 | 2026-12-21 |
 
 - 실제 사이트에서 **결함 10개**를 찾아 재현 절차와 함께 [기록](docs/defects.md)했습니다.
 - 알려진 결함은 기대 결과를 바꾸지 않고 `@known-defect`로 분리해, 실패가 그대로 드러나게 합니다.
 - 테스트가 정말 결함을 잡는지, 응답을 일부러 틀리게 만들어 확인합니다 (결함 주입).
 - 위 결과는 Windows 로컬 실행입니다. 반복 실행은 UI 3회, API 3회까지 확인했습니다.
-- Linux(GitHub Actions)에서는 2026-12-21에 수동 실행한 CI와 Nightly가 모두 통과했습니다 ([기록](docs/plans/step4-ci-readme-plan.md)). UI 결함 주입 확인은 SauceDemo가 12-14 이후 스크립트를 다시 배포해 규칙 3개가 어긋나 `주입 실패`로 나왔고, 규칙을 고쳐 10건 모두 다시 검출됐습니다 (Windows 실행, Linux 재확인 대기).
+- Linux(GitHub Actions)에서는 2026-12-21에 수동 실행한 CI, Nightly, Mutation이 모두 통과했습니다 ([기록](docs/plans/step4-ci-readme-plan.md)). UI 결함 주입은 처음에 대상 사이트가 스크립트를 다시 배포해 규칙 3개가 어긋났고, 규칙을 고친 뒤 10건 모두 검출됩니다.
 
 ## 작업 흐름
 
@@ -71,10 +71,11 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 | `npm run report` | HTML 리포트 열기 |
 | `npm run check` | 타입 검사와 린트 |
 | `npm run check:secrets` | API 결과에 토큰·비밀번호가 남았는지 검사 |
+| `--site=<이름>` | 위 명령 대부분에 붙여 사이트를 고른다. 예: `npm run test:api -- --site=<이름>` |
 | `npm run docs:build`, `npm run docs:check` | 기획서·명세서의 HTML과 그림 생성, 최신인지 확인 ([`docs/index.html`](docs/index.html), 원본은 `.md`) |
 
-`BASE_URL`로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있고, 기본 주소는 `ui/target.json`에 있습니다.
-API의 대상 주소는 `api/target.json`에 있고 `API_BASE_URL`, `API_USERNAME`, `API_PASSWORD`로 바꿀 수 있습니다.
+사이트마다 `sites/<이름>/site.json`에 주소와 설정이 있습니다. 위 명령은 인자 없이 기본 사이트(`sites/defaults.json`: UI는 saucedemo, API는 restful-booker)를 쓰고, 다른 사이트는 `npm run test:ui -- --site=<이름>`처럼 고릅니다.
+`BASE_URL`로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있고, API는 `API_BASE_URL`, `API_USERNAME`, `API_PASSWORD`로 바꿀 수 있습니다. UI 비밀번호는 `UI_PASSWORD`입니다.
 다른 사이트에는 주소만 바꿔서 적용할 수 없습니다. 작업 절차와 도구는 재사용하고 화면 코드와 테스트는 새로 써야 합니다 ([적용 범위, 2단계 기획서 13절](https://windowhyun.github.io/qa-automation-framework/plans/step2-shop-test-plan.html)).
 
 ## CI (GitHub Actions)
@@ -82,7 +83,7 @@ API의 대상 주소는 `api/target.json`에 있고 `API_BASE_URL`, `API_USERNAM
 | 워크플로 | 언제 | 무엇을 |
 |---|---|---|
 | [`ci.yml`](.github/workflows/ci.yml) | PR, 수동 | 타입·린트·문서 최신 확인 → UI P1 스모크(Chromium), API 전체 |
-| [`nightly.yml`](.github/workflows/nightly.yml) | 매일 한국 시간 03시, 수동 | UI 전체(4개 브라우저), API 전체, 알려진 결함 14개가 **여전히 실패하는지** 확인, UI 결함 주입 규칙이 사이트에 맞는지 확인 |
+| [`nightly.yml`](.github/workflows/nightly.yml) | 매일 한국 시간 03시, 수동 | UI 전체(4개 브라우저), API 전체, 알려진 결함(14개)이 **여전히 실패하는지** 확인, UI 결함 주입 규칙이 사이트에 맞는지 확인 |
 | [`mutation.yml`](.github/workflows/mutation.yml) | 수동 | 결함 주입 확인 (요청이 많아 자동으로 돌리지 않음) |
 
 - HTML 리포트는 보관물(14일)로 남고, 실패하면 trace와 스크린샷이 함께 올라옵니다.
@@ -110,30 +111,31 @@ API의 대상 주소는 `api/target.json`에 있고 `API_BASE_URL`, `API_USERNAM
 ## 구조
 
 ```text
-ui/            SauceDemo UI 테스트
-  specs/       추정 명세 (승인 대상)
-  tests/       테스트
-  pages/       Page Object
-  fixtures/    Fixture
-  data/        테스트 데이터, 기대 문구
-  setup/       로그인 상태 준비
-  env/         환경 점검
-  explore/     playwright-cli 탐색 시나리오
-  mutation/    결함 주입
-  target.json  대상 주소
-api/           Restful-Booker API 테스트
-  specs/       추정 명세 (승인 대상)
-  tests/       테스트
-  clients/     API 호출 래퍼
-  schemas/     Zod 응답 스키마
-  factories/   테스트 데이터 생성
-  fixtures/    Fixture
-  data/        공개 데모 계정
-  env/         환경 점검
-  explore/     응답 형식 수집
-  mutation/    결함 주입 프록시
-  target.json  대상 주소
-scripts/       문서 생성, 문서·결함·비밀 값 확인
+sites/                     사이트마다 폴더 하나. 새 사이트는 여기에만 더한다
+  defaults.json            인자 없이 쓰는 기본 사이트 (UI, API 각각)
+  saucedemo/               SauceDemo UI
+    site.json              주소, 선택자 속성, 계정 환경 변수, 브라우저 구성
+    ui/
+      specs/               추정 명세 (승인 대상)
+      tests/               테스트
+      pages/               Page Object
+      fixtures/            Fixture
+      data/                테스트 데이터, 기대 문구
+      setup/               로그인 상태 준비
+      env/                 환경 점검
+      explore/             playwright-cli 탐색 시나리오
+      mutation/            결함 주입 규칙과 주입 방식
+  restful-booker/          Restful-Booker API
+    site.json
+    api/
+      specs/ tests/        명세와 테스트
+      clients/ schemas/    API 호출 래퍼, Zod 응답 스키마
+      factories/ fixtures/ 테스트 데이터 생성, Fixture
+      data/                공개 데모 계정
+      env/ explore/        환경 점검, 응답 형식 수집
+      mutation/            결함 주입 프록시와 규칙
+playwright.config.ts       sites/*/site.json을 읽어 프로젝트를 만든다 (<사이트>/<이름>)
+scripts/                   실행 래퍼, 알려진 결함·비밀 값·문서 확인, 결함 주입 실행기
 .github/       워크플로와 공통 준비 단계
 docs/          기획서, 명세서, 결함 기록, AI 검토 기록
 ```
@@ -156,7 +158,7 @@ docs/          기획서, 명세서, 결함 기록, AI 검토 기록
 - 공개 데모 사이트에 의존하므로 사이트가 바뀌거나 초기화되면 결과가 달라질 수 있습니다.
 - 결함 주입은 UI 10건, API 8건만 확인했습니다. 나머지 케이스가 결함을 잡는지는 확인하지 않았습니다.
 - 안정성은 3회 연속 실행까지 확인했습니다 (10회는 하지 않음).
-- 결함 주입 규칙은 대상 사이트의 스크립트 모양에 맞춘 것이라 사이트가 다시 배포되면 어긋납니다. 2026-12-21에 UI 규칙 3개가 어긋나 고쳤고(10건 재검출 확인), 매일 실행에서 규칙이 맞는지 먼저 확인합니다 ([기록](docs/plans/step4-ci-readme-plan.md)).
+- 결함 주입 규칙은 대상 사이트의 스크립트 모양에 맞춘 것이라 사이트가 다시 배포되면 어긋납니다. 2026-12-21에 UI 규칙 3개가 어긋나 고쳤고(Windows와 Linux에서 10건 재검출 확인), 매일 실행에서 규칙이 맞는지 먼저 확인합니다 ([기록](docs/plans/step4-ci-readme-plan.md)).
 - 다음 단계 후보: 테스트 코드 리뷰 반영, 결함 주입 범위 확대, 새 알려진 결함이 생길 때의 분류 절차 정리.
 
 ## 문서
@@ -164,5 +166,6 @@ docs/          기획서, 명세서, 결함 기록, AI 검토 기록
 | | |
 |---|---|
 | 기획서 | [1단계](docs/plans/step1-login-test-plan.md), [2단계](docs/plans/step2-shop-test-plan.md), [3단계](docs/plans/step3-api-test-plan.md), [4단계](docs/plans/step4-ci-readme-plan.md) |
-| 명세서 | [로그인](ui/specs/login.md), [상품](ui/specs/inventory.md), [장바구니](ui/specs/cart.md), [주문](ui/specs/checkout.md), [인증](api/specs/auth.md), [예약](api/specs/booking.md) |
+| 명세서 | [로그인](sites/saucedemo/ui/specs/login.md), [상품](sites/saucedemo/ui/specs/inventory.md), [장바구니](sites/saucedemo/ui/specs/cart.md), [주문](sites/saucedemo/ui/specs/checkout.md), [인증](sites/restful-booker/api/specs/auth.md), [예약](sites/restful-booker/api/specs/booking.md) |
 | 기록 | [결함 기록](docs/defects.md), [AI 검토 기록](docs/ai-review-log.md) |
+| 새 사이트 | [도입 절차](docs/onboarding/new-site.md), `npm run site:new -- <이름> --ui-url=<주소>` |

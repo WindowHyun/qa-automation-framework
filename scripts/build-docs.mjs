@@ -14,12 +14,13 @@ const pages = [
   { source: 'docs/plans/step3-api-test-plan.md', output: 'docs/plans/step3-api-test-plan.html', nav: '3단계 기획' },
   { source: 'docs/plans/step4-ci-readme-plan.md', output: 'docs/plans/step4-ci-readme-plan.html', nav: '4단계 기획' },
   { source: 'docs/plans/step5-portability-plan.md', output: 'docs/plans/step5-portability-plan.html', nav: '5단계 기획' },
-  { source: 'ui/specs/login.md', output: 'docs/specs/login.html', nav: '로그인 명세' },
-  { source: 'ui/specs/inventory.md', output: 'docs/specs/inventory.html', nav: '상품 명세' },
-  { source: 'ui/specs/cart.md', output: 'docs/specs/cart.html', nav: '장바구니 명세' },
-  { source: 'ui/specs/checkout.md', output: 'docs/specs/checkout.html', nav: '주문 명세' },
-  { source: 'api/specs/auth.md', output: 'docs/specs/auth.html', nav: '인증 명세' },
-  { source: 'api/specs/booking.md', output: 'docs/specs/booking.html', nav: '예약 명세' },
+  { source: 'docs/onboarding/new-site.md', output: 'docs/onboarding/new-site.html', nav: '새 사이트 도입' },
+  { source: 'sites/saucedemo/ui/specs/login.md', output: 'docs/specs/login.html', nav: '로그인 명세' },
+  { source: 'sites/saucedemo/ui/specs/inventory.md', output: 'docs/specs/inventory.html', nav: '상품 명세' },
+  { source: 'sites/saucedemo/ui/specs/cart.md', output: 'docs/specs/cart.html', nav: '장바구니 명세' },
+  { source: 'sites/saucedemo/ui/specs/checkout.md', output: 'docs/specs/checkout.html', nav: '주문 명세' },
+  { source: 'sites/restful-booker/api/specs/auth.md', output: 'docs/specs/auth.html', nav: '인증 명세' },
+  { source: 'sites/restful-booker/api/specs/booking.md', output: 'docs/specs/booking.html', nav: '예약 명세' },
 ];
 
 // 화면 색은 기준 기획서(docs/qa-framework-plans.html)를 따른다

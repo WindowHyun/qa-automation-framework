@@ -9,6 +9,8 @@ description: 승인된 명세로 Playwright + TypeScript 테스트 코드(Page O
 
 ## 구조
 
+사이트마다 `sites/<사이트>/`에 둔다. 아래 경로는 그 안의 위치다.
+
 | 위치 | 담는 것 |
 |---|---|
 | `ui/pages/` | Page Object: 선택자와 조작. 검증(`expect`)은 넣지 않는다 |

@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 버전 / 상태 | v0.1 / **승인** (D1=A, D2=A, D3=A, D4=A, 2026-12-21) |
+| 버전 / 상태 | v0.1 / **완료** (승인 D1=A, D2=A, D3=A, D4=A. 결과는 11~13절, 2026-12-21) |
 | 작성일 | 2026-12-21 |
 | 기준 문서 | `docs/qa-framework-plans.html` UI·API 탭 "8. 실행과 리포트" |
 | 대상 | 이 저장소와 GitHub Actions (https://github.com/WindowHyun/qa-automation-framework) |
@@ -173,17 +173,17 @@ AI는 공개 사이트에 비밀번호를 보내지 않는다. **첫 CI 실행�
 
 **종료:**
 
-- [ ] 기획서 승인 (D1~D4)
-- [ ] 3단계 변경이 커밋·푸시됐다
+- [x] 기획서 승인 (D1~D4)
+- [x] 3단계 변경이 커밋·푸시됐다
 - [x] `ci.yml` 수동 실행이 통과했다 (정적 검사, UI 스모크, API)
 - [x] `nightly.yml` 수동 실행이 통과했다 (UI 35개, API 28개, 알려진 결함 14개가 모두 실패로 확인됨)
-- [ ] 보관물에 HTML 리포트가 있고, 알려진 결함 실행에서 trace와 스크린샷이 남았다
-- [ ] 보관물에 토큰과 비밀번호가 없다
-- [ ] Linux에서 나온 실패가 모두 분류·보고됐다
-- [ ] 새 폴더에 복제해 README대로 설치·검사·목록 확인이 된다
-- [ ] README의 숫자와 링크가 마지막 실행 결과와 같다
-- [ ] AI 결과의 수용·반려가 기록됐다
-- [ ] 기존 테스트 목록(UI 35개, API 28개 + 알려진 결함)과 기대 결과가 그대로다
+- [x] 보관물에 HTML 리포트가 있고, 알려진 결함 실행에서 trace와 스크린샷이 남았다 (사용자가 Nightly의 `known-defects` 보관물을 내려받아 `trace.zip`과 `.png` 확인)
+- [x] 보관물에 토큰과 비밀번호가 없다 (올리기 전 검사 단계가 CI·Nightly에서 모두 통과. 보관물을 직접 열어 보지는 못함)
+- [x] Linux에서 나온 실패가 모두 분류·보고됐다
+- [x] 새 폴더에 복제해 README대로 설치·검사·목록 확인이 된다 (GitHub에서 `git clone` 후 `npm ci`, `check`, `docs:check`, 목록, 규칙 일치 확인 통과)
+- [x] README의 숫자와 링크가 마지막 실행 결과와 같다
+- [x] AI 결과의 수용·반려가 기록됐다
+- [x] 기존 테스트 목록(UI 35개, API 28개 + 알려진 결함)과 기대 결과가 그대로다
 
 ## 9. 진행 위험
 
@@ -268,3 +268,17 @@ AI는 공개 사이트에 비밀번호를 보내지 않는다. **첫 CI 실행�
 **수정 후 사용자 실행 (2026-12-21, Windows):** `npm run test:defects` **10 / 10 검출** (LOGIN-01, LOGIN-08, LOGIN-10 포함), `npm run test:api:defects` **8 / 8 검출**. 새 규칙이 실제로 테스트를 `expect` 실패로 만든다는 것을 확인했다.
 
 **아직 Linux에서는 확인하지 못했다:** 수정을 푸시한 뒤 Mutation과 Nightly의 `defect-rules` 잡을 GitHub에서 다시 돌려야 한다.
+
+## 13. 수정 후 GitHub 재실행 결과 (2026-12-21, 커밋 `cc4660d`, Linux)
+
+| 워크플로 | 결과 | 잡 (걸린 시간) |
+|---|---|---|
+| [Mutation](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732372901) | **성공** | UI 결함 주입 95초, API 결함 주입 25초 |
+| [Nightly](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732384777) | **성공** | 정적 검사 11초, UI 전체 67초, API 13초, 알려진 결함 확인 60초, **UI 결함 주입 규칙 확인 17초 (처음 실행)** |
+| [CI](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732393496) | **성공** | 정적 검사 16초, UI 스모크 42초, API 13초 |
+
+- UI 결함 주입 잡은 10건 중 하나라도 검출하지 못하면 실패하도록 만들어져 있다. 성공했으므로 Linux에서도 **10 / 10 검출**이다 (표 자체는 로그인해야 열려 읽지 못했다).
+- 3개 워크플로 모두 정적 검사, 테스트, 확인 단계에 실패가 없다.
+- 실패가 있었던 것은 첫 Mutation 실행 하나뿐이고, 원인은 대상 사이트 변경으로 분류해 규칙을 고쳤다 (12절).
+
+**보관물 확인:** 사용자가 Nightly의 `known-defects` 보관물을 내려받아 `trace.zip`과 `.png`가 들어 있음을 확인했다 (HTML 리포트 폴더는 이름과 크기로만 확인).

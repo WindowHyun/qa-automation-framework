@@ -14,6 +14,7 @@ concurrency:
   group: nightly
   cancel-in-progress: false
 
+# 사이트를 더하려면 matrix의 목록에 이름을 한 줄 더한다 (5단계 기획서 4.5절). 새 사이트는 안정성을 확인할 때까지 수동 실행만 한다 (D4=A).
 jobs:
   static:
     name: 정적 검사
@@ -28,10 +29,14 @@ jobs:
       - run: npm run docs:check
 
   ui-full:
-    name: UI 전체 (Chromium, Firefox, WebKit, 모바일)
+    name: UI 전체 (${{ matrix.site }}: Chromium, Firefox, WebKit, 모바일)
     needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [saucedemo]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,12 +44,12 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           browsers: chromium firefox webkit
-      - run: npm run test:ui
+      - run: npm run test:ui -- --site=${{ matrix.site }}
       - name: 리포트 보관
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ui-full-report
+          name: ui-full-report-${{ matrix.site }}
           path: |
             playwright-report/
             reports/results.json
@@ -54,22 +59,26 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ui-full-test-results
+          name: ui-full-test-results-${{ matrix.site }}
           path: test-results/
           retention-days: 14
           if-no-files-found: ignore
 
   api:
-    name: API 전체
+    name: API 전체 (${{ matrix.site }})
     needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [restful-booker]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: npm run test:api
+      - run: npm run test:api -- --site=${{ matrix.site }}
       - name: 토큰·비밀번호 검사
         id: secrets
         if: ${{ always() }}
@@ -78,7 +87,7 @@ jobs:
         if: ${{ always() && steps.secrets.outcome != 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: api-report
+          name: api-report-${{ matrix.site }}
           path: |
             playwright-report/
             reports/results.json
@@ -88,16 +97,20 @@ jobs:
         if: ${{ failure() && steps.secrets.outcome != 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: api-test-results
+          name: api-test-results-${{ matrix.site }}
           path: test-results/
           retention-days: 14
           if-no-files-found: ignore
 
   defect-rules:
-    name: UI 결함 주입 규칙이 지금 사이트에 맞는지
+    name: UI 결함 주입 규칙이 지금 사이트에 맞는지 (${{ matrix.site }})
     needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [saucedemo]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -105,28 +118,37 @@ jobs:
       - uses: ./.github/actions/setup
       # 로그인하지 않고 공개된 스크립트 파일만 받아 규칙이 1곳씩 맞는지 본다 (요청 2건).
       # 사이트가 다시 배포돼 규칙이 어긋나면 결함 주입을 돌리기 전에 여기서 알 수 있다.
-      - run: npm run check:defect-rules
+      - run: npm run check:defect-rules -- --site=${{ matrix.site }}
 
   known-defects:
-    name: 알려진 결함 14개가 여전히 실패하는지
+    name: 알려진 결함이 여전히 실패하는지 (${{ matrix.site }})
     needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { site: saucedemo, ui: true, api: false }
+          - { site: restful-booker, ui: false, api: true }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          browsers: chromium
-      # 이 두 실행은 실패하는 것이 정상이다. 판정은 아래 확인 단계가 한다.
+          browsers: ${{ matrix.ui && 'chromium' || '' }}
+      # 이 실행들은 실패하는 것이 정상이다. 판정은 아래 확인 단계가 한다.
       # 실행이 아예 시작되지 않은 경우도 확인 단계가 결과 파일이 없다고 실패시킨다.
       - name: UI 알려진 결함 실행 (실패가 정상)
-        run: npm run test:known-defects || true
+        if: ${{ matrix.ui }}
+        run: npm run test:known-defects -- --site=${{ matrix.site }} || true
       - name: API 알려진 결함 실행 (실패가 정상)
-        run: npm run test:api:known-defects || true
+        if: ${{ matrix.api }}
+        run: npm run test:api:known-defects -- --site=${{ matrix.site }} || true
+      # 어떤 테스트가 알려진 결함인지는 @known-defect 태그에서 구한다. 사이트가 가진 종류를 모두 확인한다
       - name: 전부 실패했는지 확인
-        run: npm run verify:known-defects
+        run: npm run verify:known-defects -- --site=${{ matrix.site }}
       - name: 토큰·비밀번호 검사
         id: secrets
         if: ${{ always() }}
@@ -136,13 +158,10 @@ jobs:
         if: ${{ always() && steps.secrets.outcome != 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: known-defects
+          name: known-defects-${{ matrix.site }}
           path: |
-            playwright-report-known-defects/
-            playwright-report-api-known-defects/
-            reports/results-known-defects.json
-            reports/results-api-known-defects.json
-            test-results-known-defects/
-            test-results-api-known-defects/
+            playwright-report-${{ matrix.site }}-*-known-defects/
+            reports/results-${{ matrix.site }}-*-known-defects.json
+            test-results-${{ matrix.site }}-*-known-defects/
           retention-days: 14
           if-no-files-found: warn

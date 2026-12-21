@@ -11,7 +11,7 @@
 
 ## 흐름
 
-![구매 흐름과 취소 경로, 점선은 결함](../../docs/diagrams/purchase-flow.svg)
+![구매 흐름과 취소 경로, 점선은 결함](../../../../docs/diagrams/purchase-flow.svg)
 
 ## 선택자 (`data-test`, 모두 관찰)
 

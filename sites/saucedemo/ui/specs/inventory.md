@@ -11,7 +11,7 @@
 
 ## 흐름
 
-![상품 목록, 정렬, 상세 이동](../../docs/diagrams/inventory-flow.svg)
+![상품 목록, 정렬, 상세 이동](../../../../docs/diagrams/inventory-flow.svg)
 
 ## 선택자 (`data-test`, 모두 관찰)
 

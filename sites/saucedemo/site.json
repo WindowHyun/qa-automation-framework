@@ -1,0 +1,15 @@
+{
+  "name": "saucedemo",
+  "ui": {
+    "baseURL": "https://www.saucedemo.com",
+    "testIdAttribute": "data-test",
+    "crossBrowserGrep": "@NF-01",
+    "mobileSpec": "mobile.spec.ts"
+  },
+  "api": null,
+  "credentials": {
+    "passwordEnv": "UI_PASSWORD",
+    "publicDemoFile": null
+  },
+  "secretPatterns": []
+}

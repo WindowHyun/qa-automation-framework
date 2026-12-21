@@ -26,7 +26,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </head>
 <body>
 <main>
-<nav><a href="index.html" aria-current="page">목차</a><a href="plans/step1-login-test-plan.html">1단계 기획</a><a href="plans/step2-shop-test-plan.html">2단계 기획</a><a href="plans/step3-api-test-plan.html">3단계 기획</a><a href="plans/step4-ci-readme-plan.html">4단계 기획</a><a href="plans/step5-portability-plan.html">5단계 기획</a><a href="specs/login.html">로그인 명세</a><a href="specs/inventory.html">상품 명세</a><a href="specs/cart.html">장바구니 명세</a><a href="specs/checkout.html">주문 명세</a><a href="specs/auth.html">인증 명세</a><a href="specs/booking.html">예약 명세</a></nav>
+<nav><a href="index.html" aria-current="page">목차</a><a href="plans/step1-login-test-plan.html">1단계 기획</a><a href="plans/step2-shop-test-plan.html">2단계 기획</a><a href="plans/step3-api-test-plan.html">3단계 기획</a><a href="plans/step4-ci-readme-plan.html">4단계 기획</a><a href="plans/step5-portability-plan.html">5단계 기획</a><a href="onboarding/new-site.html">새 사이트 도입</a><a href="specs/login.html">로그인 명세</a><a href="specs/inventory.html">상품 명세</a><a href="specs/cart.html">장바구니 명세</a><a href="specs/checkout.html">주문 명세</a><a href="specs/auth.html">인증 명세</a><a href="specs/booking.html">예약 명세</a></nav>
 <article>
 <h1>QA 자동화 프레임워크 문서</h1>
 <p>AI가 만들고, 코드가 실행하고, 사람이 승인하는 QA 자동화 포트폴리오 프로젝트의 기획서와 명세서입니다.
@@ -130,16 +130,19 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <td>GitHub Actions, 문서</td>
 <td><a href="plans/step4-ci-readme-plan.html">4단계 기획</a></td>
 <td>-</td>
-<td>진행 중</td>
+<td>완료</td>
 </tr>
 <tr>
 <td>5</td>
 <td>다른 사이트에 적용</td>
 <td><a href="plans/step5-portability-plan.html">5단계 기획</a></td>
 <td>-</td>
-<td>승인, 4단계 완료 후 시작</td>
+<td>5-1 완료, 5-2 승인 대기</td>
 </tr>
 </tbody></table></div>
+<blockquote>
+<p>5단계에서 폴더 구조가 바뀌어 <code>ui/</code>는 <code>sites/saucedemo/ui/</code>, <code>api/</code>는 <code>sites/restful-booker/api/</code>로 옮겼습니다. 1~4단계 기획서의 경로는 당시 기준 그대로 둡니다.</p>
+</blockquote>
 <h2>UI 결과 (2026-12-14, Windows 로컬 실행)</h2>
 <div class="tw"><table>
 <thead>
@@ -167,6 +170,8 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </tbody></table></div>
 <h2>그 밖의 문서</h2>
 <ul>
+<li><a href="onboarding/new-site.html">새 사이트 도입 절차</a>: 체크리스트와 <code>npm run site:new</code></li>
+<li>기획서·명세서 템플릿: <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/plans/_template.md">기획서</a>, <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/specs/_template.md">명세서</a></li>
 <li><a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/defects.md">결함 기록</a></li>
 <li><a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/docs/ai-review-log.md">AI 검토 기록</a></li>
 <li><a href="qa-framework-plans.html">기준 기획서 (UI, API, FE/BE)</a></li>

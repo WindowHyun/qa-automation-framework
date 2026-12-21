@@ -11,7 +11,7 @@
 
 ## 흐름
 
-![장바구니 상태 변화 (숫자는 CART-번호)](../../docs/diagrams/cart-state.svg)
+![장바구니 상태 변화 (숫자는 CART-번호)](../../../../docs/diagrams/cart-state.svg)
 
 ## 선택자 (`data-test`)
 

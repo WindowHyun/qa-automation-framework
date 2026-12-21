@@ -2,7 +2,8 @@
 // 사이트가 다시 배포되면 규칙이 어긋나는데, 결함 주입을 돌려 보기 전에 이 확인으로 먼저 알 수 있다.
 // 공개된 첫 화면과 스크립트 파일 하나를 받기만 한다 (요청 2건).
 //
-// 사용: npm run check:defect-rules  (다른 규칙 파일: node ui/mutation/check-rules.mjs <경로>)
+// 사용: npm run check:defect-rules  (다른 규칙 파일: npm run check:defect-rules -- <경로>)
+// 이 스크립트는 SauceDemo가 스크립트 파일을 배포하는 방식(assets/index-*.js)을 안다. 사이트마다 다르므로 사이트 폴더에 둔다.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,7 +11,7 @@ import { join } from 'node:path';
 
 const rulesPath = process.argv[2] ?? new URL('./defects.json', import.meta.url);
 const defects = JSON.parse(readFileSync(rulesPath, 'utf8'));
-const baseURL = process.env.BASE_URL ?? JSON.parse(readFileSync(new URL('../target.json', import.meta.url), 'utf8')).baseURL;
+const baseURL = process.env.BASE_URL ?? JSON.parse(readFileSync(new URL('../../site.json', import.meta.url), 'utf8')).ui.baseURL;
 
 async function fetchText(url) {
   const response = await fetch(url);
@@ -65,7 +66,7 @@ console.table(rows.map((row) => ({ 결함: row.결함, '일치 횟수': row['일
 const bad = rows.filter((row) => !row.ok);
 if (bad.length > 0) {
   console.error(`\n규칙 ${bad.length}개가 지금 스크립트에 맞지 않는다: ${bad.map((row) => row.결함).join(', ')}`);
-  console.error('사이트가 다시 배포됐을 수 있다. ui/mutation/defects.json의 규칙을 새 스크립트에 맞게 고친다.');
+  console.error('사이트가 다시 배포됐을 수 있다. 이 사이트의 ui/mutation/defects.json 규칙을 새 스크립트에 맞게 고친다.');
   process.exit(1);
 }
 console.log('\n규칙이 모두 지금 스크립트에 1곳씩 맞는다');

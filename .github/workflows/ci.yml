@@ -15,6 +15,7 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# 사이트를 더하려면 matrix의 목록에 이름을 한 줄 더한다 (5단계 기획서 4.5절). 새 사이트는 안정성을 확인할 때까지 수동 실행만 한다 (D4=A).
 jobs:
   static:
     name: 정적 검사
@@ -29,10 +30,14 @@ jobs:
       - run: npm run docs:check
 
   ui-smoke:
-    name: UI P1 스모크 (Chromium)
+    name: UI P1 스모크 (${{ matrix.site }}, Chromium)
     needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [saucedemo]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,12 +45,12 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           browsers: chromium
-      - run: npm run test:ui:smoke
+      - run: npm run test:ui:smoke -- --site=${{ matrix.site }}
       - name: 리포트 보관
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ui-smoke-report
+          name: ui-smoke-report-${{ matrix.site }}
           path: |
             playwright-report/
             reports/results.json
@@ -55,22 +60,26 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ui-smoke-test-results
+          name: ui-smoke-test-results-${{ matrix.site }}
           path: test-results/
           retention-days: 14
           if-no-files-found: ignore
 
   api:
-    name: API 전체
+    name: API 전체 (${{ matrix.site }})
     needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [restful-booker]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: npm run test:api
+      - run: npm run test:api -- --site=${{ matrix.site }}
       - name: 토큰·비밀번호 검사
         id: secrets
         if: ${{ always() }}
@@ -79,7 +88,7 @@ jobs:
         if: ${{ always() && steps.secrets.outcome != 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: api-report
+          name: api-report-${{ matrix.site }}
           path: |
             playwright-report/
             reports/results.json
@@ -89,7 +98,7 @@ jobs:
         if: ${{ failure() && steps.secrets.outcome != 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: api-test-results
+          name: api-test-results-${{ matrix.site }}
           path: test-results/
           retention-days: 14
           if-no-files-found: ignore
