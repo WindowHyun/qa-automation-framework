@@ -1,0 +1,95 @@
+# PR마다: 정적 검사 → UI P1 스모크(Chromium)와 API 전체 (기획서 4.1절)
+# 공개 데모 사이트에 로그인하므로 첫 실행은 사람이 "Run workflow"로 시작한다.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 새 푸시가 오면 이전 실행을 취소한다 (공개 사이트에 보내는 요청을 줄인다)
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: 정적 검사
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run check
+      - run: npm run docs:check
+
+  ui-smoke:
+    name: UI P1 스모크 (Chromium)
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      - run: npm run test:ui:smoke
+      - name: 리포트 보관
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-smoke-report
+          path: |
+            playwright-report/
+            reports/results.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: 실패 증거 보관 (trace, 스크린샷)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-smoke-test-results
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  api:
+    name: API 전체
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run test:api
+      - name: 토큰·비밀번호 검사
+        id: secrets
+        if: ${{ always() }}
+        run: npm run check:secrets
+      - name: 리포트 보관
+        if: ${{ always() && steps.secrets.outcome != 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-report
+          path: |
+            playwright-report/
+            reports/results.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: 실패 증거 보관
+        if: ${{ failure() && steps.secrets.outcome != 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-test-results
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore

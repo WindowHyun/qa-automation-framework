@@ -1,41 +1,31 @@
 # QA 자동화 프레임워크
 
+[![CI](https://github.com/WindowHyun/qa-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/WindowHyun/qa-automation-framework/actions/workflows/ci.yml)
+[![Nightly](https://github.com/WindowHyun/qa-automation-framework/actions/workflows/nightly.yml/badge.svg)](https://github.com/WindowHyun/qa-automation-framework/actions/workflows/nightly.yml)
+
 **AI가 만들고, 코드가 실행하고, 사람이 승인하는** QA 자동화 포트폴리오 프로젝트입니다.
-Playwright + TypeScript로 공개 데모 쇼핑몰 [SauceDemo](https://www.saucedemo.com)의 UI를 검증합니다. (SauceDemo를 만든 Sauce Labs와는 관계없는 개인 프로젝트입니다.)
+Playwright + TypeScript로 공개 데모 사이트 두 곳을 검증합니다: 쇼핑몰 UI [SauceDemo](https://www.saucedemo.com)와 예약 API [Restful-Booker](https://restful-booker.herokuapp.com). (두 사이트의 운영자와는 관계없는 개인 프로젝트입니다.)
 
 **📄 [기획서·명세서 보기](https://windowhyun.github.io/qa-automation-framework/)** (작업 흐름과 화면 흐름 그림 포함)
 
-## 진행 상황
+## 한눈에 보기
 
-| 단계 | 내용 | 상태 |
+| 항목 | UI (SauceDemo) | API (Restful-Booker) |
 |---|---|---|
-| 1 | 프레임워크 뼈대, 로그인 | 완료 |
-| 2 | 상품·장바구니·주문·호환 | 완료 |
-| 3 | API ([Restful-Booker](https://restful-booker.herokuapp.com)) | 완료 |
-| 4 | GitHub Actions, 문서 | 진행 중 |
+| 자동화한 케이스 | 33건 (P1 16, P2 17) | 35건 (P1 22, P2 13) |
+| 일반 실행 | **35개 통과** (4개 브라우저, 환경 점검 포함) | **28개 통과** (환경 점검 포함) |
+| 알려진 결함 | 테스트 2개, 결함 2개 | 테스트 12개, 결함 8개 |
+| 결함 주입 확인 | 10건 모두 검출 | 8건 모두 검출 |
+| 검증한 날 | 2026-12-14 | 2026-12-21 |
 
-## UI 결과 (2026-12-14, Windows 로컬 실행)
+- 실제 사이트에서 **결함 10개**를 찾아 재현 절차와 함께 [기록](docs/defects.md)했습니다.
+- 알려진 결함은 기대 결과를 바꾸지 않고 `@known-defect`로 분리해, 실패가 그대로 드러나게 합니다.
+- 테스트가 정말 결함을 잡는지, 응답을 일부러 틀리게 만들어 확인합니다 (결함 주입).
+- 위 결과는 Windows 로컬 실행입니다. 반복 실행은 UI 3회, API 3회까지 확인했습니다.
 
-| 항목 | 결과 |
-|---|---|
-| 자동화 | P1·P2 33건 (P1 16건, P2 17건) |
-| `test:ui` | 35건 통과 (환경 점검·로그인 준비 포함, Chromium·Firefox·WebKit·모바일) |
-| P1 | 16건 모두 통과 |
-| P2 | 15건 통과, 2건은 알려진 결함 |
-| 결함 주입 | 판정 10건 모두 검출 |
+## 작업 흐름
 
-발견한 결함 ([재현 절차](docs/defects.md))
-
-- **DEF-001:** 빈 장바구니로도 배송정보 화면에 들어간다.
-- **DEF-002:** `problem_user`에게는 상품 이미지 6개가 모두 같다.
-
-API 결과 (2026-12-21, 실제 서버): `test:api` 28개 통과, 알려진 결함 12개 실패(결함 8개), 3회 연속 실행도 같은 결과, 결함 주입 8건 모두 검출입니다. 가장 심각한 것은 날짜 하나만 부분 수정하면 다른 날짜가 `0NaN-aN-aN`으로 저장되는 DEF-003입니다.
-
-## AI 활용 방식
-
-```text
-탐색 → 추정 명세(ui/specs) → 사람 승인 → 테스트 생성 → 실행 → 실패 분석
-```
+![탐색에서 승인, 생성, 실행, 분석까지의 작업 흐름](docs/diagrams/workflow.svg)
 
 - 테스트 실행에는 **AI도 API 키도 필요 없습니다.**
 - 단계마다 [테스트 기획서](docs/plans)를 먼저 쓰고 승인받은 뒤 코드를 작성합니다.
@@ -52,67 +42,98 @@ API 결과 (2026-12-21, 실제 서버): `test:api` 28개 통과, 알려진 결�
 | ITEM-01, CART-06 | 화면이 바뀌기 전에 검사해 실패했다 | 대기 조건 추가, 기대값은 유지 |
 | 결과 폴더 설정 | 결함 실행의 증거가 다음 실행 때 지워졌다 | 설정 수정 후 위치 확인 |
 
-사람의 승인은 기획서와 명세까지 마쳤고, 테스트 코드 리뷰는 진행 중입니다.
-
-## 실행 방법
+## 빠른 시작
 
 Node.js 20.19 이상이 필요합니다 (확인한 버전: 26).
 
 ```bash
 npm ci
-npx playwright install chromium firefox webkit
+npx playwright install chromium firefox webkit   # UI 테스트용 브라우저. API만 돌리면 필요 없습니다
 npm run test:ui
+npm run test:api
 ```
 
 Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`, `npx` 대신 `npx.cmd`를 씁니다.
+공개 사이트이므로 반복 실행은 자제해 주세요. 코드의 계정과 비밀번호는 SauceDemo 로그인 화면과 Restful-Booker에 공개된 데모 값입니다.
 
 | 명령 | 설명 |
 |---|---|
-| `npm run test:ui` | 전체 UI 테스트 |
-| `npm run test:known-defects` | 알려진 결함 2건. **실패해야 정상**입니다 |
-| `npm run test:defects` | 결함을 주입하고 테스트가 잡는지 확인 |
-| `npm run test:env` | 대상 사이트가 열리는지 확인 |
-| `npm run test:api` | API 테스트 (Restful-Booker) |
-| `npm run test:api:known-defects` | API의 알려진 결함 테스트 12개 (결함 8개). **실패해야 정상**입니다 |
-| `npm run test:api:defects` | 중계 프록시로 응답을 틀리게 만들고 API 테스트가 잡는지 확인 |
-| `npm run test:api:env` | API 서버가 응답하는지 확인 |
+| `npm run test:ui` | 전체 UI 테스트 (Chromium, Firefox, WebKit, 모바일) |
+| `npm run test:ui:smoke` | UI P1만 Chromium으로 (PR용) |
+| `npm run test:api` | API 테스트 |
+| `npm run test:known-defects` | UI 알려진 결함 2개. **실패해야 정상**입니다 |
+| `npm run test:api:known-defects` | API 알려진 결함 12개. **실패해야 정상**입니다 |
+| `npm run verify:known-defects` | 위 두 실행이 모두 실패했는지 확인 |
+| `npm run test:defects`, `npm run test:api:defects` | 결함을 주입하고 테스트가 잡는지 확인 |
+| `npm run test:env`, `npm run test:api:env` | 대상 사이트가 응답하는지 확인 |
 | `npm run report` | HTML 리포트 열기 |
 | `npm run check` | 타입 검사와 린트 |
-| `npm run docs:build` | 기획서·명세서의 HTML과 그림 생성 ([`docs/index.html`](docs/index.html), 원본은 `.md`) |
+| `npm run check:secrets` | API 결과에 토큰·비밀번호가 남았는지 검사 |
+| `npm run docs:build`, `npm run docs:check` | 기획서·명세서의 HTML과 그림 생성, 최신인지 확인 ([`docs/index.html`](docs/index.html), 원본은 `.md`) |
 
-`BASE_URL` 환경 변수로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있습니다. 기본 주소는 `ui/target.json`에 있고, 테스트와 탐색이 함께 씁니다.
-다른 사이트에는 주소만 바꿔서 적용할 수 없습니다. 작업 절차와 도구는 재사용하고 화면 코드와 테스트는 새로 써야 합니다 ([적용 범위, 2단계 기획서 13절](https://windowhyun.github.io/qa-automation-framework/plans/step2-shop-test-plan.html)).
-공개 사이트이므로 반복 실행은 자제해 주세요.
-코드의 계정과 비밀번호는 SauceDemo 로그인 화면과 Restful-Booker에 공개된 데모 값입니다.
+`BASE_URL`로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있고, 기본 주소는 `ui/target.json`에 있습니다.
 API의 대상 주소는 `api/target.json`에 있고 `API_BASE_URL`, `API_USERNAME`, `API_PASSWORD`로 바꿀 수 있습니다.
+다른 사이트에는 주소만 바꿔서 적용할 수 없습니다. 작업 절차와 도구는 재사용하고 화면 코드와 테스트는 새로 써야 합니다 ([적용 범위, 2단계 기획서 13절](https://windowhyun.github.io/qa-automation-framework/plans/step2-shop-test-plan.html)).
+
+## CI (GitHub Actions)
+
+| 워크플로 | 언제 | 무엇을 |
+|---|---|---|
+| [`ci.yml`](.github/workflows/ci.yml) | PR, 수동 | 타입·린트·문서 최신 확인 → UI P1 스모크(Chromium), API 전체 |
+| [`nightly.yml`](.github/workflows/nightly.yml) | 매일 한국 시간 03시, 수동 | UI 전체(4개 브라우저), API 전체, 알려진 결함 14개가 **여전히 실패하는지** 확인 |
+| [`mutation.yml`](.github/workflows/mutation.yml) | 수동 | 결함 주입 확인 (요청이 많아 자동으로 돌리지 않음) |
+
+- HTML 리포트는 보관물(14일)로 남고, 실패하면 trace와 스크린샷이 함께 올라옵니다.
+- API 결과는 올리기 전에 토큰·비밀번호가 남았는지 검사하고, 걸리면 올리지 않습니다.
+- 저장소 비밀 값을 쓰지 않고 권한은 읽기뿐입니다. 공개 사이트 부하를 줄이려고 재시도는 없고 새 푸시가 오면 이전 실행은 취소합니다.
+- 알려진 결함 확인은 **전부 실패해야 통과**합니다. 서버가 고쳐져 하나라도 통과하면 CI가 빨개져 알려 줍니다.
+
+## 발견한 결함
+
+재현 절차는 [`docs/defects.md`](docs/defects.md)에 있습니다. 심각도는 AI 제안이며 사람이 확정합니다.
+
+| ID | 대상 | 내용 | 심각도 |
+|---|---|---|---|
+| DEF-001 | UI | 빈 장바구니로도 배송정보 화면에 들어간다 | 중간 |
+| DEF-002 | UI | `problem_user`에게는 상품 이미지 6개가 모두 같다 | 중간 |
+| DEF-003 | API | 날짜 하나만 부분 수정하면 다른 날짜가 `0NaN-aN-aN`으로 저장된다 | 높음 |
+| DEF-004 | API | 금액에 문자열을 보내도 거부되지 않고 `null`이 된다 | 높음 |
+| DEF-005 | API | 없는 날짜(2027-02-30)가 거부되지 않고 다른 날짜로 바뀐다 | 중간 |
+| DEF-006 | API | 체크아웃이 체크인보다 빨라도 생성된다 | 중간 |
+| DEF-007 | API | 음수 금액이 그대로 생성된다 | 중간 |
+| DEF-008 | API | 필수값이 없으면 4xx가 아니라 500이 온다 | 중간 |
+| DEF-009 | API | 날짜 필터가 날짜가 아니면 500이 온다 | 낮음 |
+| DEF-010 | API | 없는 예약의 삭제·수정이 404가 아니라 405다 | 낮음 |
 
 ## 구조
 
 ```text
-ui/
-  specs/      추정 명세 (승인 대상)
-  tests/      테스트
-  pages/      Page Object
-  fixtures/   Fixture
-  data/       테스트 데이터, 기대 문구
-  setup/      로그인 상태 준비
-  env/        환경 점검
-  explore/    playwright-cli 탐색 시나리오
-  mutation/   결함 주입
-  target.json 대상 주소
-api/
-  specs/      추정 명세 (승인 대상)
-  tests/      테스트
-  clients/    API 호출 래퍼
-  schemas/    Zod 응답 스키마
-  factories/  테스트 데이터 생성
-  fixtures/   Fixture
-  data/       공개 데모 계정
-  env/        환경 점검
-  explore/    응답 형식 수집
-  mutation/   결함 주입 프록시
-  target.json 대상 주소
-docs/         기획서, 결함 기록, AI 검토 기록
+ui/            SauceDemo UI 테스트
+  specs/       추정 명세 (승인 대상)
+  tests/       테스트
+  pages/       Page Object
+  fixtures/    Fixture
+  data/        테스트 데이터, 기대 문구
+  setup/       로그인 상태 준비
+  env/         환경 점검
+  explore/     playwright-cli 탐색 시나리오
+  mutation/    결함 주입
+  target.json  대상 주소
+api/           Restful-Booker API 테스트
+  specs/       추정 명세 (승인 대상)
+  tests/       테스트
+  clients/     API 호출 래퍼
+  schemas/     Zod 응답 스키마
+  factories/   테스트 데이터 생성
+  fixtures/    Fixture
+  data/        공개 데모 계정
+  env/         환경 점검
+  explore/     응답 형식 수집
+  mutation/    결함 주입 프록시
+  target.json  대상 주소
+scripts/       문서 생성, 문서·결함·비밀 값 확인
+.github/       워크플로와 공통 준비 단계
+docs/          기획서, 명세서, 결함 기록, AI 검토 기록
 ```
 
 ## 설계 결정
@@ -124,9 +145,22 @@ docs/         기획서, 결함 기록, AI 검토 기록
 | 재시도 0, 동시 실행 2 | 간헐 실패를 숨기지 않고 공개 사이트 부하를 줄인다 |
 | 고정 대기와 `skip`을 ESLint로 차단 | 규칙을 코드로 지킨다 |
 | 알려진 결함은 `@known-defect`로 분리 | 기대 결과를 바꾸지 않고 실패를 드러낸다 |
+| API는 trace를 끄고 가린 요청·응답 기록을 첨부 | trace에는 토큰과 비밀번호가 원문으로 남는다 |
+| "거부"는 4xx만 인정 | 서버 오류(5xx)로 막힌 것을 통과로 보지 않는다 |
 
-## 한계
+## 한계와 다음 단계
 
-- 결함 주입은 일부 케이스만 확인했습니다.
-- 10회 연속 실행으로 안정성을 확인하지 않았습니다 (3회만).
-- Linux와 CI에서는 아직 실행하지 않았습니다.
+- **테스트 코드는 사람이 리뷰하지 않았습니다.** 사람의 승인은 기획서와 명세까지 마쳤습니다.
+- 공개 데모 사이트에 의존하므로 사이트가 바뀌거나 초기화되면 결과가 달라질 수 있습니다.
+- 결함 주입은 UI 10건, API 8건만 확인했습니다. 나머지 케이스가 결함을 잡는지는 확인하지 않았습니다.
+- 안정성은 3회 연속 실행까지 확인했습니다 (10회는 하지 않음).
+- Linux(CI)에서 처음 실행한 결과는 [4단계 기획서](docs/plans/step4-ci-readme-plan.md)의 결과 절에 기록합니다.
+- 다음 단계 후보: 테스트 코드 리뷰 반영, 결함 주입 범위 확대, 새 알려진 결함이 생길 때의 분류 절차 정리.
+
+## 문서
+
+| | |
+|---|---|
+| 기획서 | [1단계](docs/plans/step1-login-test-plan.md), [2단계](docs/plans/step2-shop-test-plan.md), [3단계](docs/plans/step3-api-test-plan.md), [4단계](docs/plans/step4-ci-readme-plan.md) |
+| 명세서 | [로그인](ui/specs/login.md), [상품](ui/specs/inventory.md), [장바구니](ui/specs/cart.md), [주문](ui/specs/checkout.md), [인증](api/specs/auth.md), [예약](api/specs/booking.md) |
+| 기록 | [결함 기록](docs/defects.md), [AI 검토 기록](docs/ai-review-log.md) |

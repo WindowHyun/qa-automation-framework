@@ -13,6 +13,7 @@ const pages = [
   { source: 'docs/plans/step2-shop-test-plan.md', output: 'docs/plans/step2-shop-test-plan.html', nav: '2단계 기획' },
   { source: 'docs/plans/step3-api-test-plan.md', output: 'docs/plans/step3-api-test-plan.html', nav: '3단계 기획' },
   { source: 'docs/plans/step4-ci-readme-plan.md', output: 'docs/plans/step4-ci-readme-plan.html', nav: '4단계 기획' },
+  { source: 'docs/plans/step5-portability-plan.md', output: 'docs/plans/step5-portability-plan.html', nav: '5단계 기획' },
   { source: 'ui/specs/login.md', output: 'docs/specs/login.html', nav: '로그인 명세' },
   { source: 'ui/specs/inventory.md', output: 'docs/specs/inventory.html', nav: '상품 명세' },
   { source: 'ui/specs/cart.md', output: 'docs/specs/cart.html', nav: '장바구니 명세' },
@@ -60,7 +61,7 @@ function rewriteLink(href, page) {
 }
 
 function render(page) {
-  const markdown = readFileSync(page.source, 'utf8');
+  const markdown = readFileSync(page.source, 'utf8').replace(/\r\n/g, '\n'); // Windows 줄바꿈이어도 같은 결과
   const title = markdown.match(/^# (.+)$/m)?.[1] ?? page.nav;
 
   const body = marked
@@ -68,7 +69,7 @@ function render(page) {
     // 그림은 파일 하나만 열어도 보이도록 본문에 넣는다
     .replace(/<p><img src="([^"]+\.svg)" alt="([^"]*)"[^>]*><\/p>/g, (_, src, alt) => {
       const file = posix.join(posix.dirname(page.source), src);
-      return `<figure>${readFileSync(file, 'utf8')}<figcaption>${alt}</figcaption></figure>`;
+      return `<figure>${readFileSync(file, 'utf8').replace(/\r\n/g, '\n')}<figcaption>${alt}</figcaption></figure>`;
     })
     .replace(/<a href="([^"]+)"/g, (_, href) => `<a href="${rewriteLink(href, page)}"`)
     .replace(/<table>/g, '<div class="tw"><table>')

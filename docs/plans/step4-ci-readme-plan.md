@@ -201,3 +201,28 @@ AI는 공개 사이트에 비밀번호를 보내지 않는다. **첫 CI 실행�
 - 로컬: npm 패키지 추가 없음.
 - GitHub Actions 실행마다: 공식 액션 3개 (`actions/checkout`, `actions/setup-node`, `actions/upload-artifact`), npm 패키지, Playwright 브라우저와 시스템 라이브러리 (Chromium, Firefox, WebKit). 크기는 구현 때 실행 기록으로 확인한다.
 - 공개 저장소의 Actions 사용량은 무료다.
+
+## 11. 구현과 로컬 확인 (2026-12-21)
+
+**만든 것:** 워크플로 3개(`ci.yml`, `nightly.yml`, `mutation.yml`), 공통 준비 단계(`.github/actions/setup`), 스크립트 3개, npm 스크립트 4개(`test:ui:smoke`, `docs:check`, `verify:known-defects`, `check:secrets`), README 개편, CI용 `github` 리포터.
+
+**기획과 달라진 점**
+
+| 기획 | 구현 | 이유 |
+|---|---|---|
+| `docs:check`는 `git diff`로 확인 | 문서를 다시 만들기 전후의 내용을 비교 | Windows의 줄바꿈 설정 때문에 `git status`가 내용이 같은데도 "수정됨"으로 나왔다 |
+| (없음) | `build-docs.mjs`가 원본의 `\r\n`을 `\n`으로 바꿔 읽음 | Windows에서 체크아웃한 원본으로 만들어도 같은 결과가 나오게 한다 |
+| (없음) | 준비 단계를 `.github/actions/setup`로 모음 | 잡마다 같은 단계를 복사하면 한 곳을 고칠 때 빠뜨린다 |
+| 액션 버전을 공식 저장소에서 확인해 고정 | `actions/checkout` v7.0.1, `setup-node` v7.2.0, `upload-artifact` v7.0.2를 **커밋 해시로 고정** | 태그는 옮겨질 수 있다. 해시는 `git ls-remote`로 공식 저장소에서 읽었다 |
+
+**로컬 확인** (공개 사이트에 로그인하지 않는 것만)
+
+| 대상 | 방법 | 결과 |
+|---|---|---|
+| 알려진 결함 확인 | 실제 API 결과와 UI 형태의 가짜 결과로 4가지 | 전부 실패해야 통과 / 하나가 통과하면 실패 / 환경 점검 실패면 실패 / 결과 파일이 없으면 실패 모두 기대대로 |
+| 비밀 값 검사 | 가짜 값을 심은 파일 3종과 정상 파일, 실제 리포트 | 가짜 값 3종 검출, 정상 통과, 실제 리포트 16개 파일 노출 없음 |
+| 문서 최신 확인 | 원본만 수정, 생성물 삭제, 정상 | 앞의 둘은 실패, 정상은 통과 |
+| 새 폴더에 복사해 설치 | `npm ci`, `check`, `docs:check`, 목록 | 모두 통과. 스모크 18개, API 28개, UI 35개 |
+| 기존 테스트 목록 | `--list` | UI 35개, API 28개, 알려진 결함 UI 2개와 API 12개 그대로 |
+
+**확인하지 못한 것:** 워크플로 문법과 동작 (GitHub에서 첫 실행 때 확인), Linux에서의 실행, 보관물 내용.

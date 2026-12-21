@@ -44,6 +44,8 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never', outputFolder: `playwright-report${suffix}` }],
     ['json', { outputFile: `reports/results${suffix}.json` }],
+    // CI에서는 실패 위치를 실행 화면에 바로 표시한다
+    ...(process.env.CI ? [['github'] as const] : []),
   ],
   use: {
     trace: 'retain-on-failure',

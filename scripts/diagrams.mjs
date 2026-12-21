@@ -208,6 +208,19 @@ export const diagrams = {
     text(380, 288, '화살표는 읽는 순서이고, static 뒤의 잡은 서로 기다리지 않고 동시에 실행된다'),
   ]),
 
+  'site-layout': svg('site', 760, 270, '코어와 사이트 폴더의 관계', (arrow) => [
+    box(12, 20, 736, 64, 'code', ['코어 (모든 사이트가 공유)', '설정 생성, 실행 래퍼, CI 매트릭스, 확인 스크립트, 문서 도구, 스킬']),
+    box(12, 134, 232, 84, 'plain', ['saucedemo', 'ui/', '35개 통과, 결함 2개']),
+    box(264, 134, 232, 84, 'plain', ['restful-booker', 'api/', '28개 통과, 결함 8개(12개 테스트)']),
+    box(516, 134, 232, 84, 'human', ['toolshop (새로 적용)', 'ui/ + api/', '증명용 P1 소수']),
+    arrow('M128 84V132'),
+    arrow('M380 84V132'),
+    arrow('M632 84V132'),
+    text(392, 114, 'site.json으로 프로젝트 생성', 'd-small', 'start'),
+    text(380, 245, '사이트 폴더: site.json, specs, tests, data, 결함 주입 규칙'),
+    text(380, 262, '새 사이트를 붙이다 사이트 폴더 밖을 고치면 그 횟수를 기록한다'),
+  ]),
+
   'purchase-flow': svg('purchase', 808, 330, '구매 흐름과 취소 경로', (arrow) => [
     box(12, 130, 112, 76, 'plain', ['상품 목록', '담기']),
     box(180, 130, 112, 76, 'plain', ['장바구니', 'Checkout']),

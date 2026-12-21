@@ -1,0 +1,134 @@
+# 매일 1회 전체 회귀 + 알려진 결함 확인 (기획서 4.2절, D1=A, D2=A)
+# 한국 시간 03시 = UTC 18시. 저장소에 60일간 활동이 없으면 GitHub이 스케줄을 멈춘다.
+name: Nightly
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  static:
+    name: 정적 검사
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run check
+      - run: npm run docs:check
+
+  ui-full:
+    name: UI 전체 (Chromium, Firefox, WebKit, 모바일)
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium firefox webkit
+      - run: npm run test:ui
+      - name: 리포트 보관
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-full-report
+          path: |
+            playwright-report/
+            reports/results.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: 실패 증거 보관 (trace, 스크린샷)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-full-test-results
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  api:
+    name: API 전체
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run test:api
+      - name: 토큰·비밀번호 검사
+        id: secrets
+        if: ${{ always() }}
+        run: npm run check:secrets
+      - name: 리포트 보관
+        if: ${{ always() && steps.secrets.outcome != 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-report
+          path: |
+            playwright-report/
+            reports/results.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: 실패 증거 보관
+        if: ${{ failure() && steps.secrets.outcome != 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-test-results
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  known-defects:
+    name: 알려진 결함 14개가 여전히 실패하는지
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      # 이 두 실행은 실패하는 것이 정상이다. 판정은 아래 확인 단계가 한다.
+      # 실행이 아예 시작되지 않은 경우도 확인 단계가 결과 파일이 없다고 실패시킨다.
+      - name: UI 알려진 결함 실행 (실패가 정상)
+        run: npm run test:known-defects || true
+      - name: API 알려진 결함 실행 (실패가 정상)
+        run: npm run test:api:known-defects || true
+      - name: 전부 실패했는지 확인
+        run: npm run verify:known-defects
+      - name: 토큰·비밀번호 검사
+        id: secrets
+        if: ${{ always() }}
+        run: npm run check:secrets
+      # 실패가 정상인 실행이라 trace와 스크린샷이 항상 남는다. 실패 증거가 올라오는지 여기서 확인한다.
+      - name: 리포트와 실패 증거 보관
+        if: ${{ always() && steps.secrets.outcome != 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: known-defects
+          path: |
+            playwright-report-known-defects/
+            playwright-report-api-known-defects/
+            reports/results-known-defects.json
+            reports/results-api-known-defects.json
+            test-results-known-defects/
+            test-results-api-known-defects/
+          retention-days: 14
+          if-no-files-found: warn
