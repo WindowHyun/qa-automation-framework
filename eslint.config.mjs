@@ -26,7 +26,15 @@ export default defineConfig(
       'playwright/missing-playwright-await': 'error',
       'playwright/expect-expect': [
         'error',
-        { assertFunctionNames: ['expectRejected', 'expectNoHorizontalScroll'] },
+        {
+          assertFunctionNames: [
+            'expectRejected',
+            'expectNoHorizontalScroll',
+            'expectClientError',
+            'expectNoToken',
+            'expectSchema',
+          ],
+        },
       ],
     },
   },

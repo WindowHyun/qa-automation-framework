@@ -13,9 +13,16 @@
     "test:env": "playwright test --project=ui-env",
     "test:defects": "node ui/mutation/verify.mjs",
     "test:list": "playwright test --list",
+    "test:api": "playwright test --project=api",
+    "test:api:known-defects": "playwright test --project=api-known-defects",
+    "test:api:stability": "playwright test --project=api --workers=1 && playwright test --project=api --repeat-each=3",
+    "test:api:env": "playwright test --project=api-env",
+    "test:api:defects": "node api/mutation/verify.mjs",
     "explore:public": "node ui/explore/run.mjs public",
     "explore:login": "node ui/explore/run.mjs login",
     "explore:shop": "node ui/explore/run.mjs shop",
+    "explore:api:public": "node api/explore/explore.mjs public",
+    "explore:api": "node api/explore/explore.mjs auth",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -30,6 +37,7 @@
     "eslint-plugin-playwright": "2.12.2",
     "marked": "18.4.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.75.0",
+    "zod": "4.6.7"
   }
 }

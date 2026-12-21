@@ -11,8 +11,8 @@ Playwright + TypeScript로 공개 데모 쇼핑몰 [SauceDemo](https://www.sauce
 |---|---|---|
 | 1 | 프레임워크 뼈대, 로그인 | 완료 |
 | 2 | 상품·장바구니·주문·호환 | 완료 |
-| 3 | API ([Restful-Booker](https://restful-booker.herokuapp.com)) | 예정 |
-| 4 | GitHub Actions, 문서 | 예정 |
+| 3 | API ([Restful-Booker](https://restful-booker.herokuapp.com)) | 완료 |
+| 4 | GitHub Actions, 문서 | 진행 중 |
 
 ## UI 결과 (2026-12-14, Windows 로컬 실행)
 
@@ -28,6 +28,8 @@ Playwright + TypeScript로 공개 데모 쇼핑몰 [SauceDemo](https://www.sauce
 
 - **DEF-001:** 빈 장바구니로도 배송정보 화면에 들어간다.
 - **DEF-002:** `problem_user`에게는 상품 이미지 6개가 모두 같다.
+
+API 결과 (2026-12-21, 실제 서버): `test:api` 28개 통과, 알려진 결함 12개 실패(결함 8개), 3회 연속 실행도 같은 결과, 결함 주입 8건 모두 검출입니다. 가장 심각한 것은 날짜 하나만 부분 수정하면 다른 날짜가 `0NaN-aN-aN`으로 저장되는 DEF-003입니다.
 
 ## AI 활용 방식
 
@@ -70,6 +72,10 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 | `npm run test:known-defects` | 알려진 결함 2건. **실패해야 정상**입니다 |
 | `npm run test:defects` | 결함을 주입하고 테스트가 잡는지 확인 |
 | `npm run test:env` | 대상 사이트가 열리는지 확인 |
+| `npm run test:api` | API 테스트 (Restful-Booker) |
+| `npm run test:api:known-defects` | API의 알려진 결함 테스트 12개 (결함 8개). **실패해야 정상**입니다 |
+| `npm run test:api:defects` | 중계 프록시로 응답을 틀리게 만들고 API 테스트가 잡는지 확인 |
+| `npm run test:api:env` | API 서버가 응답하는지 확인 |
 | `npm run report` | HTML 리포트 열기 |
 | `npm run check` | 타입 검사와 린트 |
 | `npm run docs:build` | 기획서·명세서의 HTML과 그림 생성 ([`docs/index.html`](docs/index.html), 원본은 `.md`) |
@@ -77,7 +83,8 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 `BASE_URL` 환경 변수로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있습니다. 기본 주소는 `ui/target.json`에 있고, 테스트와 탐색이 함께 씁니다.
 다른 사이트에는 주소만 바꿔서 적용할 수 없습니다. 작업 절차와 도구는 재사용하고 화면 코드와 테스트는 새로 써야 합니다 ([적용 범위, 2단계 기획서 13절](https://windowhyun.github.io/qa-automation-framework/plans/step2-shop-test-plan.html)).
 공개 사이트이므로 반복 실행은 자제해 주세요.
-코드의 계정과 비밀번호는 SauceDemo 로그인 화면에 게시된 공개 데모 값입니다.
+코드의 계정과 비밀번호는 SauceDemo 로그인 화면과 Restful-Booker에 공개된 데모 값입니다.
+API의 대상 주소는 `api/target.json`에 있고 `API_BASE_URL`, `API_USERNAME`, `API_PASSWORD`로 바꿀 수 있습니다.
 
 ## 구조
 
@@ -92,6 +99,18 @@ ui/
   env/        환경 점검
   explore/    playwright-cli 탐색 시나리오
   mutation/   결함 주입
+  target.json 대상 주소
+api/
+  specs/      추정 명세 (승인 대상)
+  tests/      테스트
+  clients/    API 호출 래퍼
+  schemas/    Zod 응답 스키마
+  factories/  테스트 데이터 생성
+  fixtures/   Fixture
+  data/       공개 데모 계정
+  env/        환경 점검
+  explore/    응답 형식 수집
+  mutation/   결함 주입 프록시
   target.json 대상 주소
 docs/         기획서, 결함 기록, AI 검토 기록
 ```

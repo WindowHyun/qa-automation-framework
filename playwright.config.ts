@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import apiTarget from './api/target.json';
 import target from './ui/target.json';
 
 // 같은 앱의 다른 주소는 환경 변수로 교체한다 (기준 문서 2절 "재사용")
@@ -10,10 +11,22 @@ const shared = {
 };
 const chrome = { ...devices['Desktop Chrome'], ...shared };
 
+// trace에는 토큰과 비밀번호가 원문으로 남으므로 API에서는 끈다.
+// 대신 가린 요청·응답 기록을 리포트에 첨부한다 (3단계 기획 D3)
+const api = {
+  baseURL: process.env.API_BASE_URL ?? apiTarget.baseURL,
+  extraHTTPHeaders: { Accept: 'application/json' },
+  trace: 'off' as const,
+  screenshot: 'off' as const,
+};
+
 // 알려진 결함 실행은 결과 폴더를 따로 써서 본 실행의 리포트를 덮어쓰지 않는다.
 // 작업 프로세스의 argv에는 --project가 없으므로, 주 프로세스에서 판단해 환경 변수로 넘긴다.
 if (process.argv.includes('--project=ui-known-defects')) {
   process.env.RESULT_SUFFIX = '-known-defects';
+}
+if (process.argv.includes('--project=api-known-defects')) {
+  process.env.RESULT_SUFFIX = '-api-known-defects';
 }
 const suffix = process.env.RESULT_SUFFIX ?? '';
 
@@ -89,6 +102,26 @@ export default defineConfig({
       grep: KNOWN_DEFECT,
       dependencies: ['ui-setup'],
       use: chrome,
+    },
+    {
+      name: 'api-env',
+      testDir: './api/env',
+      testMatch: '**/*.check.ts',
+      use: api,
+    },
+    {
+      name: 'api',
+      testDir: './api/tests',
+      grepInvert: KNOWN_DEFECT,
+      dependencies: ['api-env'],
+      use: api,
+    },
+    {
+      name: 'api-known-defects',
+      testDir: './api/tests',
+      grep: KNOWN_DEFECT,
+      dependencies: ['api-env'],
+      use: api,
     },
   ],
 });

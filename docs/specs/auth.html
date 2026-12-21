@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>추정 명세: 상태 확인·인증</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1b2330;--sub:#5b6676;--line:#dfe3ea;--acc:#1f6f5f}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e7ebf1;--sub:#9aa5b5;--line:#2c3441;--acc:#6fcdb8}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{max-width:820px;margin:auto;padding:12px 16px 48px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+nav a{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px}
+nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px 16px}
+h1{font-size:23px}h2{font-size:17px;color:var(--acc);border-top:1px solid var(--line);padding-top:16px}h3{font-size:15px}
+a{color:var(--acc)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--sub)}
+pre{overflow-x:auto;background:var(--bg);padding:12px;border-radius:8px;font-size:13px}
+code{font-size:13px;overflow-wrap:anywhere}
+figure{margin:14px 0;overflow-x:auto}figure svg{display:block;max-width:100%;min-width:600px;height:auto}
+figcaption{color:var(--sub);font-size:12.5px;margin-top:4px}
+footer{color:var(--sub);font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">목차</a><a href="../plans/step1-login-test-plan.html">1단계 기획</a><a href="../plans/step2-shop-test-plan.html">2단계 기획</a><a href="../plans/step3-api-test-plan.html">3단계 기획</a><a href="../plans/step4-ci-readme-plan.html">4단계 기획</a><a href="login.html">로그인 명세</a><a href="inventory.html">상품 명세</a><a href="cart.html">장바구니 명세</a><a href="checkout.html">주문 명세</a><a href="auth.html" aria-current="page">인증 명세</a><a href="booking.html">예약 명세</a></nav>
+<article>
+<h1>추정 명세: 상태 확인·인증</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>상태</td>
+<td><strong>승인</strong> (2026-12-14, G1)</td>
+</tr>
+<tr>
+<td>작성일</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>기대 결과 기준</td>
+<td><code>docs/qa-framework-plans.html</code> API 탭</td>
+</tr>
+<tr>
+<td>탐색</td>
+<td><code>npm run explore:api:public</code> (AI), <code>npm run explore:api</code> (사용자)</td>
+</tr>
+</tbody></table></div>
+<p>근거 표시: <code>문서</code> 기준 문서 / <code>관찰</code> 응답에서 확인 / <code>추정</code> 확인하지 못해 가정 / <code>미확인</code> 탐색에서 보내지 않음</p>
+<h2>관찰한 응답</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>요청</th>
+<th>상태</th>
+<th>본문</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /ping</code></td>
+<td>201</td>
+<td>글자 <code>Created</code> (JSON 아님)</td>
+</tr>
+<tr>
+<td><code>POST /auth</code> (정상 계정)</td>
+<td>200</td>
+<td><code>{&quot;token&quot;: &quot;...&quot;}</code></td>
+</tr>
+</tbody></table></div>
+<h2>케이스</h2>
+<p>&quot;정상 계정&quot;은 공개 데모 계정이다 (<code>api/data/demo-account.json</code>, 환경 변수 <code>API_USERNAME</code>·<code>API_PASSWORD</code>로 교체).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>우선</th>
+<th>사전조건</th>
+<th>요청·데이터</th>
+<th>기대 결과</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PING-01</td>
+<td>P1</td>
+<td>없음</td>
+<td><code>GET /ping</code></td>
+<td>201</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>AUTH-01</td>
+<td>P1</td>
+<td>없음</td>
+<td><code>POST /auth</code>, 정상 계정</td>
+<td>200, <code>token</code>이 비어 있지 않은 문자열</td>
+<td>문서, 관찰</td>
+</tr>
+<tr>
+<td>AUTH-02</td>
+<td>P1</td>
+<td>없음</td>
+<td>정상 아이디, 비밀번호 <code>wrong</code></td>
+<td>200, <code>token</code> 없음, 본문에 <code>Bad credentials</code></td>
+<td>문서, 미확인</td>
+</tr>
+<tr>
+<td>AUTH-03</td>
+<td>P1</td>
+<td>없음</td>
+<td>아이디 <code>user</code>, 정상 비밀번호</td>
+<td>AUTH-02와 같음</td>
+<td>문서, 미확인</td>
+</tr>
+<tr>
+<td>AUTH-04</td>
+<td>P2</td>
+<td>없음</td>
+<td><code>username</code>만 / <code>password</code>만 / <code>{}</code></td>
+<td><code>token</code> 없음</td>
+<td>문서, 미확인</td>
+</tr>
+</tbody></table></div>
+<h2>판정 방법</h2>
+<ul>
+<li><code>Bad credentials</code>가 어느 필드에 담기는지는 확인하지 않았다. 필드 이름을 지어내지 않고, 본문에 그 문구가 있는지로 본다.</li>
+<li>AUTH-02의 200은 기준 문서가 &quot;설계 개선 제안&quot;이라고 적은 값이다. 기대값은 문서대로 200이다.</li>
+<li>AUTH-04는 세 가지 데이터를 각각 확인한다.</li>
+</ul>
+<p><strong>AUTH-04의 한계:</strong> 문서에 상태 코드가 없어 판정하지 않는다. 서버가 오류(5xx)를 내도 <code>token</code>이 없으면 통과하므로, 실제 상태 코드는 리포트에 기록한다.</p>
+<h2>문서와 다른 동작</h2>
+<p>정상 요청에서는 없다. 부정 케이스는 보내지 않았고 실행에서 확인한다.</p>
+</article>
+<footer>이 페이지는 <a href="https://github.com/WindowHyun/qa-automation-framework/blob/main/api/specs/auth.md">api/specs/auth.md</a>에서 생성했습니다.</footer>
+</main>
+</body>
+</html>

@@ -13,8 +13,8 @@ AI가 만들고, 코드가 실행하고, 사람이 승인하는 QA 자동화 포
 |---|---|---|---|---|
 | 1 | 프레임워크 뼈대, 로그인 | [1단계 기획](plans/step1-login-test-plan.md) | [로그인](../ui/specs/login.md) | 완료 |
 | 2 | 상품·장바구니·주문·호환 | [2단계 기획](plans/step2-shop-test-plan.md) | [상품](../ui/specs/inventory.md), [장바구니](../ui/specs/cart.md), [주문](../ui/specs/checkout.md) | 완료 |
-| 3 | API (Restful-Booker) | - | - | 예정 |
-| 4 | GitHub Actions, 문서 | - | - | 예정 |
+| 3 | API (Restful-Booker) | [3단계 기획](plans/step3-api-test-plan.md) | [인증](../api/specs/auth.md), [예약](../api/specs/booking.md) | 완료 |
+| 4 | GitHub Actions, 문서 | [4단계 기획](plans/step4-ci-readme-plan.md) | - | 진행 중 |
 
 ## UI 결과 (2026-12-14, Windows 로컬 실행)
 

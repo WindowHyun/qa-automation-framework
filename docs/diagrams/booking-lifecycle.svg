@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="예약의 상태 변화와 막혀야 하는 요청">
+<title>예약의 상태 변화와 막혀야 하는 요청</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="booking-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="booking-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="259" rx="10" class="d-bg"/>
+<rect x="12" y="90" width="140" height="64" rx="8" class="d-plain"/><text x="82" y="117.5" class="d-text d-title" text-anchor="middle">예약 없음</text><text x="82" y="134.5" class="d-text" text-anchor="middle">생성 전</text>
+<rect x="220" y="90" width="160" height="64" rx="8" class="d-plain"/><text x="300" y="117.5" class="d-text d-title" text-anchor="middle">예약 있음</text><text x="300" y="134.5" class="d-text" text-anchor="middle">조회 200</text>
+<rect x="600" y="90" width="148" height="64" rx="8" class="d-plain"/><text x="674" y="117.5" class="d-text d-title" text-anchor="middle">삭제됨</text><text x="674" y="134.5" class="d-text" text-anchor="middle">조회 404</text>
+<path d="M152 122H218" class="d-line" marker-end="url(#booking-arrow)"/>
+<text x="186" y="114" class="d-small" text-anchor="middle">생성 200</text>
+<path d="M380 122H598" class="d-line" marker-end="url(#booking-arrow)"/>
+<text x="489" y="114" class="d-small" text-anchor="middle">삭제 201 (토큰)</text>
+<path d="M260 90V52H340V88" class="d-line" marker-end="url(#booking-arrow)"/>
+<text x="300" y="26" class="d-small" text-anchor="middle">PUT·PATCH 200 (토큰)</text>
+<text x="300" y="43" class="d-small" text-anchor="middle">값이 바뀜</text>
+<path d="M52 154V196H112V156" class="d-line" marker-end="url(#booking-arrow)"/>
+<text x="82" y="218" class="d-small" text-anchor="middle">CRT-03~08·10</text>
+<text x="82" y="235" class="d-small" text-anchor="middle">잘못된 요청 4xx</text>
+<path d="M260 154V196H340V156" class="d-line" marker-end="url(#booking-arrow)"/>
+<text x="300" y="218" class="d-small" text-anchor="middle">PUT-03·04, PAT-05, DEL-04</text>
+<text x="300" y="235" class="d-small" text-anchor="middle">인증 없음 403, 변화 없음</text>
+<path d="M640 154V196H710V156" class="d-line" marker-end="url(#booking-arrow)"/>
+<text x="675" y="218" class="d-small" text-anchor="middle">DEL-03 다시 삭제</text>
+<text x="675" y="235" class="d-small" text-anchor="middle">404 기대</text>
+</svg>
