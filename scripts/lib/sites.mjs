@@ -5,6 +5,9 @@ import { join } from 'node:path';
 
 export const SITES_DIR = 'sites';
 
+// .env가 있으면 읽는다 (.env.example 참고). 이미 설정된 환경 변수는 덮어쓰지 않는다.
+if (existsSync('.env')) process.loadEnvFile('.env');
+
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 /** sites/ 아래의 모든 사이트 설정. 폴더 이름과 name이 다르면 오류다. */

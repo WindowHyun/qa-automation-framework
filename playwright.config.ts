@@ -4,6 +4,10 @@ import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/te
 
 type Project = NonNullable<PlaywrightTestConfig['projects']>[number];
 
+// .env가 있으면 읽는다 (.env.example 참고). 이미 설정된 환경 변수는 덮어쓰지 않는다.
+const envFile = join(__dirname, '.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
+
 /** sites/<이름>/site.json (5단계 기획서 4.1절) */
 interface SiteConfig {
   name: string;

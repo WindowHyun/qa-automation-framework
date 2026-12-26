@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "description": "AI가 만들고, 코드가 실행하고, 사람이 승인하는 QA 자동화 프레임워크 (UI, API)",
+  "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "scripts": {
     "test:ui": "node scripts/run-tests.mjs ui",

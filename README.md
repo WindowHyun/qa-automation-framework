@@ -45,9 +45,11 @@ Playwright + TypeScript로 공개 데모 사이트 두 곳을 검증합니다: �
 
 ## 빠른 시작
 
-Node.js 20.19 이상이 필요합니다 (확인한 버전: 26).
+Node.js 20.19 이상(20.x), 22.13 이상(22.x) 또는 24 이상이 필요합니다 (확인한 버전: 26, `.nvmrc`).
 
 ```bash
+git clone https://github.com/WindowHyun/qa-automation-framework.git
+cd qa-automation-framework
 npm ci
 npx playwright install chromium firefox webkit   # UI 테스트용 브라우저. API만 돌리면 필요 없습니다
 npm run test:ui
@@ -75,7 +77,7 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 | `npm run docs:build`, `npm run docs:check` | 기획서·명세서의 HTML과 그림 생성, 최신인지 확인 ([`docs/index.html`](docs/index.html), 원본은 `.md`) |
 
 사이트마다 `sites/<이름>/site.json`에 주소와 설정이 있습니다. 위 명령은 인자 없이 기본 사이트(`sites/defaults.json`: UI는 saucedemo, API는 restful-booker)를 쓰고, 다른 사이트는 `npm run test:ui -- --site=<이름>`처럼 고릅니다.
-`BASE_URL`로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있고, API는 `API_BASE_URL`, `API_USERNAME`, `API_PASSWORD`로 바꿀 수 있습니다. UI 비밀번호는 `UI_PASSWORD`입니다.
+`BASE_URL`로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있고, API는 `API_BASE_URL`, `API_USERNAME`, `API_PASSWORD`로 바꿀 수 있습니다. UI 비밀번호는 `UI_PASSWORD`입니다. 매번 설정하기 번거로우면 `.env.example`을 `.env`로 복사해 적습니다 (`.env`는 git에서 제외).
 다른 사이트에는 주소만 바꿔서 적용할 수 없습니다. 작업 절차와 도구는 재사용하고 화면 코드와 테스트는 새로 써야 합니다 ([적용 범위, 2단계 기획서 13절](https://windowhyun.github.io/qa-automation-framework/plans/step2-shop-test-plan.html)).
 
 ## CI (GitHub Actions)
@@ -169,3 +171,7 @@ docs/          기획서, 명세서, 결함 기록, AI 검토 기록
 | 명세서 | [로그인](sites/saucedemo/ui/specs/login.md), [상품](sites/saucedemo/ui/specs/inventory.md), [장바구니](sites/saucedemo/ui/specs/cart.md), [주문](sites/saucedemo/ui/specs/checkout.md), [인증](sites/restful-booker/api/specs/auth.md), [예약](sites/restful-booker/api/specs/booking.md) |
 | 기록 | [결함 기록](docs/defects.md), [AI 검토 기록](docs/ai-review-log.md) |
 | 새 사이트 | [도입 절차](docs/onboarding/new-site.md), `npm run site:new -- <이름> --ui-url=<주소>` |
+
+## 라이선스
+
+[MIT](LICENSE). 이 라이선스는 이 저장소의 코드와 문서에만 적용됩니다. 테스트 대상인 SauceDemo와 Restful-Booker에는 각 운영자의 조건이 적용됩니다.

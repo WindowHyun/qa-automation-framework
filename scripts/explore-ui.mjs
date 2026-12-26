@@ -5,7 +5,7 @@
 // 사용: npm run explore:public | explore:login | explore:shop   (기본 UI 사이트)
 //       node scripts/explore-ui.mjs <시나리오> [--site=<이름>]
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pickSite, splitSiteArg } from './lib/sites.mjs';
 
@@ -29,14 +29,24 @@ const cli = 'node_modules/@playwright/cli/playwright-cli.js';
 const session = `${site.name}-${name}`;
 const run = (...args) => execFileSync(process.execPath, [cli, `-s=${session}`, ...args], { encoding: 'utf8' });
 
-// 테스트와 같은 주소를 쓴다. 시나리오는 처음 연 주소를 기준으로 움직인다
-const baseURL = (process.env.BASE_URL ?? site.ui.baseURL).replace(/\/?$/, '/');
+// 테스트와 같은 주소를 쓴다. 쿼리·해시는 버리고 경로 끝을 '/'로 맞춘다
+const url = new URL(process.env.BASE_URL ?? site.ui.baseURL);
+url.search = '';
+url.hash = '';
+if (!url.pathname.endsWith('/')) url.pathname += '/';
+const baseURL = url.href;
+
+// run-code는 page만 넘기므로, 시나리오를 감싸 기준 주소를 두 번째 인자로 넘긴다.
+// 리다이렉트 뒤의 page.url()을 기준으로 삼지 않기 위해서다.
+const wrapped = `.playwright-cli/${session}.run.js`;
+mkdirSync('.playwright-cli', { recursive: true });
+writeFileSync(wrapped, `async (page) => (\n${readFileSync(scenario, 'utf8')}\n)(page, ${JSON.stringify(baseURL)})\n`);
 
 run('open', '--headed', baseURL);
 try {
   let output;
   try {
-    output = run('run-code', `--filename=${scenario}`);
+    output = run('run-code', `--filename=${wrapped}`);
   } catch (error) {
     // 실패해도 원인을 남긴다
     output = error.stdout || String(error);
