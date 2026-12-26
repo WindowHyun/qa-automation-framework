@@ -1,0 +1,63 @@
+# 결함 주입 확인 (수동 실행 전용, 기획서 D4=A)
+# 응답을 일부러 틀리게 만들어 테스트가 잡는지 확인한다. 전체 테스트를 여러 번 돌리므로 매일 돌리지 않는다.
+name: Mutation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation
+  cancel-in-progress: false
+
+# 사이트를 더하려면 matrix의 목록에 이름을 한 줄 더한다 (5단계 기획서 4.5절). 새 사이트는 안정성을 확인할 때까지 수동 실행이다.
+jobs:
+  ui-defects:
+    name: UI 결함 주입 (${{ matrix.site }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [saucedemo]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          browsers: chromium
+      - run: npm run test:defects -- --site=${{ matrix.site }}
+      - name: 결과 보관
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-defect-check-${{ matrix.site }}
+          path: reports/defect-check-${{ matrix.site }}-ui.json
+          retention-days: 14
+          if-no-files-found: warn
+
+  api-defects:
+    name: API 결함 주입 (${{ matrix.site }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [restful-booker]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run test:api:defects -- --site=${{ matrix.site }}
+      - name: 결과 보관
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-defect-check-${{ matrix.site }}
+          path: reports/defect-check-${{ matrix.site }}-api.json
+          retention-days: 14
+          if-no-files-found: warn

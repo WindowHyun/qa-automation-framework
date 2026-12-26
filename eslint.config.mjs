@@ -10,11 +10,11 @@ export default defineConfig(
     '.playwright-cli/',
     '.claude/',
     // playwright-cli run-code용 함수 표현식 파일
-    'ui/explore/*.scenario.js',
+    'sites/*/ui/explore/*.scenario.js',
   ]),
   tseslint.configs.recommended,
   {
-    files: ['ui/**/*.ts', 'api/**/*.ts'],
+    files: ['sites/**/*.ts'],
     extends: [playwright.configs['flat/recommended']],
     // auth.setup.ts의 setup()도 test()와 같은 규칙으로 검사한다
     settings: { playwright: { globalAliases: { test: ['setup'] } } },
@@ -26,7 +26,15 @@ export default defineConfig(
       'playwright/missing-playwright-await': 'error',
       'playwright/expect-expect': [
         'error',
-        { assertFunctionNames: ['expectRejected', 'expectNoHorizontalScroll'] },
+        {
+          assertFunctionNames: [
+            'expectRejected',
+            'expectNoHorizontalScroll',
+            'expectClientError',
+            'expectNoToken',
+            'expectSchema',
+          ],
+        },
       ],
     },
   },

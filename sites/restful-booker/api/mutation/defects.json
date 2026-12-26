@@ -1,0 +1,22 @@
+{
+  "auth-bypass": {
+    "description": "인증 없는 수정·삭제를 통과시킴",
+    "targets": ["PUT-03", "PAT-05", "DEL-04"]
+  },
+  "get-price": {
+    "description": "조회한 금액이 1 다름",
+    "targets": ["GET-02"]
+  },
+  "patch-side-effect": {
+    "description": "부분 수정이 다른 필드까지 바꿈",
+    "targets": ["PAT-01"]
+  },
+  "delete-ignored": {
+    "description": "삭제하지 않고 성공 응답",
+    "targets": ["DEL-02", "FLOW-01"]
+  },
+  "price-string": {
+    "description": "금액이 문자열로 옴",
+    "targets": ["CT-01"]
+  }
+}

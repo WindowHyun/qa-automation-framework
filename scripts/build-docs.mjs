@@ -11,10 +11,16 @@ const pages = [
   { source: 'docs/index.md', output: 'docs/index.html', nav: '목차' },
   { source: 'docs/plans/step1-login-test-plan.md', output: 'docs/plans/step1-login-test-plan.html', nav: '1단계 기획' },
   { source: 'docs/plans/step2-shop-test-plan.md', output: 'docs/plans/step2-shop-test-plan.html', nav: '2단계 기획' },
-  { source: 'ui/specs/login.md', output: 'docs/specs/login.html', nav: '로그인 명세' },
-  { source: 'ui/specs/inventory.md', output: 'docs/specs/inventory.html', nav: '상품 명세' },
-  { source: 'ui/specs/cart.md', output: 'docs/specs/cart.html', nav: '장바구니 명세' },
-  { source: 'ui/specs/checkout.md', output: 'docs/specs/checkout.html', nav: '주문 명세' },
+  { source: 'docs/plans/step3-api-test-plan.md', output: 'docs/plans/step3-api-test-plan.html', nav: '3단계 기획' },
+  { source: 'docs/plans/step4-ci-readme-plan.md', output: 'docs/plans/step4-ci-readme-plan.html', nav: '4단계 기획' },
+  { source: 'docs/plans/step5-portability-plan.md', output: 'docs/plans/step5-portability-plan.html', nav: '5단계 기획' },
+  { source: 'docs/onboarding/new-site.md', output: 'docs/onboarding/new-site.html', nav: '새 사이트 도입' },
+  { source: 'sites/saucedemo/ui/specs/login.md', output: 'docs/specs/login.html', nav: '로그인 명세' },
+  { source: 'sites/saucedemo/ui/specs/inventory.md', output: 'docs/specs/inventory.html', nav: '상품 명세' },
+  { source: 'sites/saucedemo/ui/specs/cart.md', output: 'docs/specs/cart.html', nav: '장바구니 명세' },
+  { source: 'sites/saucedemo/ui/specs/checkout.md', output: 'docs/specs/checkout.html', nav: '주문 명세' },
+  { source: 'sites/restful-booker/api/specs/auth.md', output: 'docs/specs/auth.html', nav: '인증 명세' },
+  { source: 'sites/restful-booker/api/specs/booking.md', output: 'docs/specs/booking.html', nav: '예약 명세' },
 ];
 
 // 화면 색은 기준 기획서(docs/qa-framework-plans.html)를 따른다
@@ -56,7 +62,7 @@ function rewriteLink(href, page) {
 }
 
 function render(page) {
-  const markdown = readFileSync(page.source, 'utf8');
+  const markdown = readFileSync(page.source, 'utf8').replace(/\r\n/g, '\n'); // Windows 줄바꿈이어도 같은 결과
   const title = markdown.match(/^# (.+)$/m)?.[1] ?? page.nav;
 
   const body = marked
@@ -64,7 +70,7 @@ function render(page) {
     // 그림은 파일 하나만 열어도 보이도록 본문에 넣는다
     .replace(/<p><img src="([^"]+\.svg)" alt="([^"]*)"[^>]*><\/p>/g, (_, src, alt) => {
       const file = posix.join(posix.dirname(page.source), src);
-      return `<figure>${readFileSync(file, 'utf8')}<figcaption>${alt}</figcaption></figure>`;
+      return `<figure>${readFileSync(file, 'utf8').replace(/\r\n/g, '\n')}<figcaption>${alt}</figcaption></figure>`;
     })
     .replace(/<a href="([^"]+)"/g, (_, href) => `<a href="${rewriteLink(href, page)}"`)
     .replace(/<table>/g, '<div class="tw"><table>')

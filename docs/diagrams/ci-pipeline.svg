@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 312" width="760" height="312" role="img" aria-label="실행 시점과 잡 구성">
+<title>실행 시점과 잡 구성</title>
+<style>
+.d-bg{fill:#ffffff;stroke:#dfe3ea}
+.d-plain{fill:#f7f8fa;stroke:#5b6676}
+.d-ai{fill:#e8f1ff;stroke:#3569b5}
+.d-human{fill:#fff2df;stroke:#a86400}
+.d-code{fill:#e6f4ef;stroke:#1f6f5f}
+.d-bad{fill:#fdeaea;stroke:#b3261e}
+.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
+.d-title{font-weight:700;font-size:13px}
+.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
+.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
+.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
+.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:#5b6676}
+.d-badhead{fill:#b3261e}
+@media (prefers-color-scheme:dark){
+.d-bg{fill:#1a2029;stroke:#2c3441}
+.d-plain{fill:#232b36;stroke:#9aa5b5}
+.d-ai{fill:#1d2c46;stroke:#7aa7ec}
+.d-human{fill:#3a2d17;stroke:#e0a449}
+.d-code{fill:#17342e;stroke:#6fcdb8}
+.d-bad{fill:#3d1f1e;stroke:#f08c86}
+.d-text{fill:#e7ebf1}
+.d-small{fill:#9aa5b5}
+.d-badtext{fill:#f08c86}
+.d-line{stroke:#9aa5b5}
+.d-badline{stroke:#f08c86}
+.d-head{fill:#9aa5b5}
+.d-badhead{fill:#f08c86}
+}</style>
+<defs><marker id="ci-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="ci-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="311" rx="10" class="d-bg"/>
+<text x="12" y="24" class="d-text d-title" text-anchor="start">PR마다 (main 대상)</text>
+<rect x="12" y="36" width="130" height="70" rx="8" class="d-plain"/><text x="77" y="66.5" class="d-text d-title" text-anchor="middle">Pull Request</text><text x="77" y="83.5" class="d-text" text-anchor="middle">또는 수동</text>
+<rect x="162" y="36" width="130" height="70" rx="8" class="d-code"/><text x="227" y="58" class="d-text d-title" text-anchor="middle">static</text><text x="227" y="75" class="d-text" text-anchor="middle">타입·린트</text><text x="227" y="92" class="d-text" text-anchor="middle">문서 최신</text>
+<rect x="312" y="36" width="130" height="70" rx="8" class="d-code"/><text x="377" y="66.5" class="d-text d-title" text-anchor="middle">ui-smoke</text><text x="377" y="83.5" class="d-text" text-anchor="middle">Chromium P1</text>
+<rect x="462" y="36" width="130" height="70" rx="8" class="d-code"/><text x="527" y="66.5" class="d-text d-title" text-anchor="middle">api</text><text x="527" y="83.5" class="d-text" text-anchor="middle">전체 실행</text>
+<rect x="612" y="36" width="136" height="70" rx="8" class="d-ai"/><text x="680" y="58" class="d-text d-title" text-anchor="middle">보관물 14일</text><text x="680" y="75" class="d-text" text-anchor="middle">리포트, 실패 시</text><text x="680" y="92" class="d-text" text-anchor="middle">trace·스크린샷</text>
+<path d="M142 71H160" class="d-line" marker-end="url(#ci-arrow)"/>
+<path d="M292 71H310" class="d-line" marker-end="url(#ci-arrow)"/>
+<path d="M442 71H460" class="d-line" marker-end="url(#ci-arrow)"/>
+<path d="M592 71H610" class="d-line" marker-end="url(#ci-arrow)"/>
+<text x="12" y="154" class="d-text d-title" text-anchor="start">매일 1회 (한국 시간 03시)</text>
+<rect x="12" y="166" width="130" height="70" rx="8" class="d-plain"/><text x="77" y="196.5" class="d-text d-title" text-anchor="middle">스케줄</text><text x="77" y="213.5" class="d-text" text-anchor="middle">또는 수동</text>
+<rect x="162" y="166" width="130" height="70" rx="8" class="d-code"/><text x="227" y="188" class="d-text d-title" text-anchor="middle">static</text><text x="227" y="205" class="d-text" text-anchor="middle">타입·린트</text><text x="227" y="222" class="d-text" text-anchor="middle">문서 최신</text>
+<rect x="312" y="166" width="130" height="70" rx="8" class="d-code"/><text x="377" y="188" class="d-text d-title" text-anchor="middle">ui-full + api</text><text x="377" y="205" class="d-text" text-anchor="middle">브라우저 4개</text><text x="377" y="222" class="d-text" text-anchor="middle">API 전체</text>
+<rect x="462" y="166" width="130" height="70" rx="8" class="d-bad"/><text x="527" y="188" class="d-text d-title" text-anchor="middle">known-defects</text><text x="527" y="205" class="d-text" text-anchor="middle">14개 모두</text><text x="527" y="222" class="d-text" text-anchor="middle">실패해야 통과</text>
+<rect x="612" y="166" width="136" height="70" rx="8" class="d-ai"/><text x="680" y="188" class="d-text d-title" text-anchor="middle">보관물 14일</text><text x="680" y="205" class="d-text" text-anchor="middle">리포트, 실패 시</text><text x="680" y="222" class="d-text" text-anchor="middle">trace·스크린샷</text>
+<path d="M142 201H160" class="d-line" marker-end="url(#ci-arrow)"/>
+<path d="M292 201H310" class="d-line" marker-end="url(#ci-arrow)"/>
+<path d="M442 201H460" class="d-line" marker-end="url(#ci-arrow)"/>
+<path d="M592 201H610" class="d-line" marker-end="url(#ci-arrow)"/>
+<text x="380" y="268" class="d-small" text-anchor="middle">static이 실패하면 뒤 잡은 시작하지 않는다 (공개 사이트에 요청을 보내지 않음)</text>
+<text x="380" y="288" class="d-small" text-anchor="middle">화살표는 읽는 순서이고, static 뒤의 잡은 서로 기다리지 않고 동시에 실행된다</text>
+</svg>
